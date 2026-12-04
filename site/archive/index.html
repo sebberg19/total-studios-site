@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Total Studios Montréal | Archive</title>
+<meta name="description" content="Espace privé TOTAL STUDIOS.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-blanc.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cascadia-mono-light.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo.woff2) format("woff2")}
+@font-face{font-family:"Cascadia Mono";font-weight:300;font-display:swap;src:url(/fonts/cascadia-mono-light.woff2) format("woff2")}
+:root{--k:#000;--w:#fff;--g:#8f8f8f;--l:#2a2a2a;--y:#ccff00;--f:"Archivo",Helvetica,Arial,sans-serif;--mo:"Cascadia Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--k)}
+body{min-height:100svh;background:var(--k);color:var(--w);font:300 14px/1.5 var(--mo);padding:calc(24px + env(safe-area-inset-top)) clamp(20px,4vw,56px) calc(40px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+main{width:100%;max-width:1280px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
+.lk{display:block;color:inherit}.logo{display:block;width:clamp(120px,30vw,160px);height:auto;fill:var(--w)}
+.tr{display:flex;align-items:center;gap:22px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
+.tr button{color:var(--g);padding:6px 2px;border-bottom:1px solid transparent;text-transform:uppercase;letter-spacing:.06em}.tr button:hover{color:var(--w)}
+.lang button[aria-pressed=true]{color:var(--w);border-bottom-color:var(--w)}
+h1{font:900 clamp(30px,6vw,56px)/1 var(--f);font-stretch:125%;text-transform:uppercase;letter-spacing:-.04em}
+.t{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+/* connexion */
+#lgn{max-width:460px;margin-top:clamp(64px,16svh,150px)}
+#lgn p{color:var(--g);margin:18px 0 32px;max-width:34em}
+#cf{display:flex;flex-direction:column;gap:14px}
+#mail,#code{width:100%;background:none;border:1px solid var(--l);color:var(--w);font:300 22px/1 var(--mo);letter-spacing:.14em;text-transform:uppercase;padding:18px 16px;border-radius:0;outline:0;transition:border-color .2s}
+#mail{font-size:16px;letter-spacing:.02em;text-transform:none}#mail:focus,#code:focus{border-color:var(--w)}#mail::placeholder,#code::placeholder{color:#444}.cg{display:flex;gap:12px;align-items:flex-start;color:var(--g);font-size:13px;cursor:pointer;margin-top:6px}.cg input{appearance:none;flex:none;width:18px;height:18px;border:1px solid #555;border-radius:0;margin-top:2px;cursor:pointer;display:grid;place-items:center}.cg input:checked{background:var(--y);border-color:var(--y)}.cg input:checked:after{content:"";width:5px;height:9px;border:solid #000;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}.cg input:focus-visible{outline:1px solid var(--w);outline-offset:2px}.nt{text-transform:none;letter-spacing:0;font-size:12px;line-height:1.6;max-width:34em}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:1px solid var(--w);color:var(--w);font:300 13px var(--mo);letter-spacing:.1em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.bt:hover:not(:disabled),.bt:active:not(:disabled){background:var(--y);border-color:var(--y);color:var(--k)}
+.bt:disabled{opacity:.45;cursor:default}
+.bt.s{min-height:40px;padding:0 16px;font-size:12px;border-color:var(--l);color:var(--g)}.bt.s:hover:not(:disabled){border-color:var(--y);background:none;color:var(--y)}
+.er{color:#ff6b6b;min-height:1.5em;font-size:13px}
+/* navigation */
+#br{margin-top:clamp(36px,7svh,64px)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.bc{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:22px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
+.bc button{color:var(--g);text-transform:uppercase;letter-spacing:.06em;padding:4px 0}.bc button:hover{color:var(--y)}.bc b{font-weight:300;color:var(--w);padding:4px 0}
+.sf{margin-top:30px;display:flex;flex-direction:column}
+.sf button{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:18px 0;text-align:left;transition:padding-left .25s}
+.sf button span:first-child{font:900 clamp(18px,2.6vw,28px)/1.15 var(--f);font-stretch:125%;text-transform:uppercase;letter-spacing:-.03em}
+.sf button .t{white-space:nowrap}
+.sf button:hover{padding-left:12px}.sf button:hover span:first-child{color:var(--y)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 14px;align-items:center}
+.bar .t{margin-left:auto}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(120px,22vw,200px),1fr));gap:4px}
+.ti{position:relative;aspect-ratio:1;background:#0d0d0d;overflow:hidden;display:block;width:100%}
+.ti img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s,transform .4s}
+.ti:hover img{transform:scale(1.03)}
+.ti .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--g);padding:8px;text-align:center;word-break:break-all}
+.ti .vd{position:absolute;left:8px;bottom:8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:#000c;padding:3px 6px}
+.ck{position:absolute;right:6px;top:6px;width:26px;height:26px;border:1px solid #fff9;background:#0008;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}
+.ti:hover .ck,.sel .ck,.hs .ck{opacity:1}
+.sel .ck{background:var(--y);border-color:var(--y)}.sel .ck:after{content:"";width:6px;height:11px;border:solid #000;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.sel img{opacity:.7}
+.em{color:var(--g);margin-top:40px}
+/* visionneuse */
+.lb{position:fixed;inset:0;background:#000;z-index:50;display:flex;flex-direction:column}
+.lt{display:flex;align-items:center;gap:16px;padding:calc(12px + env(safe-area-inset-top)) clamp(16px,3vw,32px) 12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.lt .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--g)}
+.lt a,.lt button{color:var(--w);padding:6px 2px;text-decoration:none;border-bottom:1px solid #444;text-transform:uppercase;letter-spacing:.06em}.lt a:hover,.lt button:hover{color:var(--y);border-color:var(--y)}
+.lm{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.lm img,.lm video{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.nv{position:absolute;top:0;bottom:0;width:18%;min-width:56px;display:flex;align-items:center;font:300 28px var(--mo);color:#fff8;transition:color .2s}
+.nv:hover{color:var(--y)}.nv.p{left:0;justify-content:flex-start;padding-left:clamp(12px,2vw,28px)}.nv.n{right:0;justify-content:flex-end;padding-right:clamp(12px,2vw,28px)}
+.pg{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));text-align:center;background:#000d;font-size:12px;letter-spacing:.06em;text-transform:uppercase;z-index:60}
+footer{margin-top:64px;color:#555;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:600px){.bar .t{margin-left:0;width:100%}.sf button{flex-direction:column;gap:6px}.nv{width:30%}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="lgp"><path d="M509.73,452.02h-125.63v27.21c-2.68-4.74-5.98-8.94-9.92-12.56-12.15-11.16-29.28-16.82-50.91-16.82s-38.73,5.66-50.83,16.82c-4.26,3.93-7.77,8.55-10.55,13.82v-28.47h-125.63v36.23h40.74v92.29h44.34v-92.29h37.16c-2.89,8.13-4.36,17.48-4.36,28.03,0,21.7,6.16,38.39,18.3,49.6,12.09,11.16,29.19,16.82,50.83,16.82s38.76-5.66,50.91-16.82c12.2-11.21,18.39-27.9,18.39-49.6,0-10.55-1.47-19.9-4.38-28.03h36.64v92.29h44.34v-92.29h40.56v-36.23ZM299.38,510.51c0-5.3.9-10.03,2.69-14.04,1.75-3.94,4.32-6.91,7.86-9.09,3.52-2.17,8.01-3.27,13.33-3.27s9.94,1.1,13.41,3.26c3.45,2.16,6.1,5.23,7.89,9.12,1.84,4.01,2.77,8.73,2.77,14.02v11.54c0,5.29-.93,10.01-2.77,14.02-1.79,3.9-4.44,6.97-7.89,9.12-3.46,2.16-7.97,3.26-13.41,3.26s-9.81-1.1-13.33-3.27c-3.49-2.15-6.14-5.21-7.86-9.09-1.78-4.01-2.69-8.74-2.69-14.04v-11.54Z"/><path d="M671.95,452.02h-44.34v124.88l-45.56-124.88h-49.48l-46.89,128.52h45.63l5.23-17.48h40.08l5.23,17.48h153.72v-36.23h-63.63v-92.29ZM567.17,530.79h-20.98l5.07-16.89c.85-2.66,1.69-5.48,2.54-8.44l2.43-8.57c.17-.61.34-1.21.5-1.79.21.77.43,1.58.66,2.41.84,3.07,1.69,6.09,2.53,9.04.85,2.97,1.57,5.42,2.17,7.33l5.08,16.93Z"/><path d="M251.97,637.12c-1.31-5.09-3.64-9.53-6.97-13.26-5.23-5.86-12.23-10.26-20.8-13.08-8.42-2.77-17.84-4.17-28.01-4.17-7.45,0-14.68.75-21.47,2.21-6.87,1.49-13.11,3.88-18.53,7.12-5.53,3.31-9.95,7.7-13.13,13.04-3.2,5.38-4.82,11.95-4.82,19.54s1.44,13.36,4.27,18.25c2.8,4.84,6.55,8.85,11.16,11.92,4.48,2.99,9.49,5.38,14.89,7.12,5.3,1.71,10.66,3.09,15.94,4.12,5.24,1.03,10.04,2.02,14.27,2.96,4.08.91,7.39,2.07,9.83,3.45,2.53,1.44,2.83,3.02,2.83,4.08s-.22,1.94-.67,2.58c-.5.71-1.19,1.26-2.1,1.7-1.09.52-2.31.92-3.62,1.18-1.38.28-2.84.44-4.33.5-5.72.22-10.39.01-14.4-.85-2.56-.55-4.55-1.61-5.9-3.16-1.3-1.49-1.96-3.78-1.96-6.81v-1.17c0-.24.04-.51.11-.8l.71-2.81h-42.32l-.43,1.71c-.17.66-.25,1.29-.25,1.9v.99c0,8.66,1.71,15.98,5.08,21.77,3.37,5.8,8.09,10.39,14.02,13.64,5.78,3.17,12.57,5.43,20.17,6.73,7.48,1.28,15.65,1.93,24.26,1.93,10.66,0,20.35-1.53,28.79-4.55,8.62-3.08,15.52-8.04,20.51-14.74,5.02-6.74,7.57-15.56,7.57-26.22,0-7-1.45-12.88-4.3-17.5-2.82-4.54-6.58-8.3-11.17-11.18-4.47-2.8-9.48-5.03-14.88-6.65-5.29-1.58-10.65-2.87-15.92-3.84-5.19-.95-9.97-1.95-14.22-2.95-4.09-.96-7.41-2.16-9.86-3.55-2.53-1.44-2.83-3.12-2.83-4.26,0-.85.39-1.67,1.18-2.5.92-.97,2.43-1.76,4.5-2.36,2.24-.66,5.09-.99,8.47-.99s6.24.52,8.25,1.55c1.96,1.01,3.34,2.25,4.2,3.79.9,1.6,1.33,3.24,1.33,5.02v2.97h41.82v-4.45c0-.7-.06-1.36-.1-2.04h39.57v92.29h44.34v-92.29h40.56v-36.23h-125.63v28.35Z"/><path d="M468.63,684.57c0,6.11-1.62,11-4.96,14.95-3.25,3.83-8.08,5.69-14.77,5.69s-11.49-1.86-14.67-5.68c-3.29-3.94-4.88-8.84-4.88-14.96v-75.79h-44.34v76.33c0,11.8,2.61,21.88,7.74,29.96,5.15,8.11,12.62,14.28,22.2,18.35,9.43,4,20.92,6.04,34.13,6.04s24.7-2.03,34.14-6.04c9.58-4.07,17.02-10.25,22.12-18.36,5.07-8.08,7.65-18.15,7.65-29.95v-76.33h-44.34v75.79Z"/><path d="M625.69,624.5c-11.49-10.43-28.29-15.73-49.91-15.73h-55.97v128.52h55.97c21.63,0,38.42-5.29,49.91-15.73,11.55-10.5,17.41-26.82,17.41-48.53s-5.86-38.04-17.41-48.53ZM564.16,643.03h10.9c5.46,0,9.9.96,13.21,2.85,3.26,1.87,5.61,4.54,7.17,8.13,1.61,3.73,2.43,8.31,2.43,13.62v10.81c0,5.31-.82,9.89-2.43,13.62-1.56,3.6-3.9,6.26-7.16,8.13-3.3,1.89-7.74,2.85-13.21,2.85h-10.9v-60.02Z"/><rect x="649.23" y="608.78" width="44.34" height="128.52"/><path d="M819.73,623.43c-12.15-11.16-29.28-16.82-50.91-16.82s-38.73,5.66-50.83,16.82c-12.14,11.21-18.3,27.89-18.3,49.6s6.16,38.39,18.3,49.6c12.09,11.16,29.19,16.82,50.83,16.82s38.76-5.66,50.91-16.82c12.2-11.21,18.39-27.9,18.39-49.6s-6.19-38.4-18.39-49.61ZM744.94,667.27c0-5.3.9-10.03,2.69-14.04,1.75-3.94,4.32-6.91,7.86-9.09,3.52-2.17,8.01-3.27,13.33-3.27s9.94,1.1,13.41,3.26c3.45,2.16,6.1,5.23,7.89,9.12,1.84,4.01,2.77,8.73,2.77,14.02v11.54c0,5.29-.93,10.01-2.77,14.02-1.79,3.9-4.44,6.97-7.89,9.12-3.46,2.16-7.97,3.26-13.41,3.26s-9.81-1.1-13.33-3.27c-3.49-2.15-6.14-5.21-7.86-9.09-1.78-4.01-2.69-8.74-2.69-14.04v-11.54Z"/><path d="M957.02,676.44c-2.82-4.54-6.58-8.3-11.17-11.18-4.47-2.8-9.48-5.03-14.88-6.65-5.29-1.58-10.65-2.87-15.92-3.84-5.19-.95-9.97-1.95-14.22-2.95-4.09-.96-7.41-2.16-9.86-3.55-2.53-1.44-2.83-3.12-2.83-4.26,0-.85.39-1.67,1.18-2.5.92-.97,2.43-1.76,4.5-2.36,2.24-.66,5.09-.99,8.47-.99s6.24.52,8.25,1.55c1.96,1.01,3.34,2.25,4.2,3.79.9,1.6,1.33,3.24,1.33,5.02v2.97h41.82v-4.45c-.13-9.41-2.9-17.21-8.23-23.19-5.23-5.86-12.23-10.26-20.8-13.08-8.42-2.77-17.84-4.17-28.01-4.17-7.45,0-14.68.75-21.47,2.21-6.87,1.49-13.11,3.88-18.53,7.12-5.53,3.31-9.95,7.7-13.13,13.04-3.2,5.38-4.82,11.95-4.82,19.54s1.44,13.36,4.27,18.25c2.8,4.84,6.55,8.85,11.16,11.92,4.48,2.99,9.49,5.38,14.89,7.12,5.3,1.71,10.66,3.09,15.94,4.12,5.24,1.03,10.04,2.02,14.27,2.96,4.08.91,7.39,2.07,9.83,3.45,2.53,1.44,2.83,3.02,2.83,4.08s-.22,1.94-.67,2.58c-.5.71-1.19,1.26-2.1,1.7-1.09.52-2.31.92-3.62,1.18-1.38.28-2.84.44-4.33.5-5.72.22-10.39.01-14.4-.85-2.56-.55-4.55-1.61-5.9-3.16-1.3-1.49-1.96-3.78-1.96-6.81v-1.17c0-.24.04-.51.11-.8l.71-2.81h-42.32l-.43,1.71c-.17.66-.25,1.29-.25,1.9v.99c0,8.66,1.71,15.98,5.08,21.77,3.37,5.8,8.09,10.39,14.02,13.64,5.78,3.17,12.57,5.43,20.17,6.73,7.48,1.28,15.65,1.93,24.26,1.93,10.66,0,20.35-1.53,28.79-4.55,8.62-3.08,15.52-8.04,20.51-14.74,5.02-6.74,7.57-15.56,7.57-26.22,0-7-1.45-12.88-4.3-17.5Z"/><path d="M1020.33,606.62c-18.04,0-32.7,14.67-32.7,32.7s14.67,32.72,32.7,32.72,32.72-14.69,32.72-32.72-14.69-32.7-32.72-32.7ZM1020.33,665.01c-14.16,0-25.67-11.53-25.67-25.69s11.51-25.67,25.67-25.67,25.69,11.51,25.69,25.67-11.53,25.69-25.69,25.69Z"/><polygon points="1034.1 624.38 1034.1 630.75 1023.74 630.75 1023.74 657.14 1016.85 657.14 1016.85 630.75 1006.56 630.75 1006.56 624.38 1034.1 624.38"/></g><g id="lg"><path d="M335.77,553.15h-81.15v17.57c-1.73-3.06-3.86-5.77-6.41-8.11-7.85-7.21-18.91-10.86-32.88-10.86s-25.02,3.66-32.83,10.87c-2.75,2.54-5.02,5.53-6.81,8.92v-18.39h-81.15v23.4h26.31v59.61h28.64v-59.61h24c-1.87,5.25-2.81,11.29-2.81,18.1,0,14.02,3.98,24.8,11.82,32.04,7.81,7.21,18.86,10.87,32.83,10.87s25.04-3.65,32.88-10.86c7.88-7.24,11.88-18.02,11.88-32.04,0-6.81-.95-12.86-2.83-18.1h23.67v59.61h28.64v-59.61h26.2v-23.4ZM199.9,590.93c0-3.43.58-6.48,1.74-9.07,1.13-2.54,2.79-4.46,5.08-5.87,2.28-1.4,5.17-2.11,8.61-2.11s6.42.71,8.66,2.11c2.23,1.39,3.94,3.38,5.1,5.89,1.19,2.59,1.79,5.64,1.79,9.06v7.45c0,3.42-.6,6.47-1.79,9.06-1.15,2.52-2.87,4.5-5.1,5.89-2.24,1.4-5.15,2.11-8.66,2.11s-6.33-.71-8.61-2.11c-2.26-1.39-3.97-3.36-5.08-5.87-1.15-2.59-1.74-5.64-1.74-9.07v-7.45Z"/><path d="M440.55,553.15h-28.64v80.66l-29.43-80.66h-31.96l-30.28,83.01h29.48l3.38-11.29h25.89l3.38,11.29h99.29v-23.4h-41.1v-59.61ZM372.87,604.03h-13.55l3.27-10.91c.55-1.72,1.09-3.54,1.64-5.45l1.57-5.54c.11-.39.22-.78.32-1.16.14.5.28,1.02.43,1.55.54,1.99,1.09,3.93,1.63,5.84.55,1.92,1.02,3.5,1.4,4.73l3.28,10.93Z"/><path d="M581.65,571.46c-.85-3.29-2.35-6.16-4.5-8.57-3.38-3.78-7.9-6.63-13.44-8.45-5.44-1.79-11.53-2.69-18.09-2.69-4.81,0-9.48.48-13.87,1.43-4.44.96-8.47,2.51-11.97,4.6-3.57,2.14-6.43,4.97-8.48,8.42-2.07,3.47-3.12,7.72-3.12,12.62s.93,8.63,2.76,11.79c1.81,3.13,4.23,5.72,7.21,7.7,2.89,1.93,6.13,3.48,9.62,4.6,3.42,1.1,6.89,2,10.3,2.66,3.39.66,6.49,1.31,9.22,1.91,2.64.59,4.77,1.34,6.35,2.23,1.64.93,1.83,1.95,1.83,2.63s-.14,1.25-.43,1.67c-.32.46-.77.82-1.36,1.1-.7.34-1.49.59-2.34.76-.89.18-1.83.29-2.8.32-3.69.14-6.71,0-9.3-.55-1.66-.36-2.94-1.04-3.81-2.04-.84-.96-1.27-2.44-1.27-4.4v-.76c0-.15.02-.33.07-.51l.46-1.81h-27.34l-.28,1.1c-.11.42-.16.84-.16,1.23v.64c0,5.59,1.1,10.32,3.28,14.06,2.18,3.75,5.23,6.71,9.06,8.81,3.73,2.05,8.12,3.51,13.03,4.35,4.83.83,10.11,1.24,15.67,1.24,6.89,0,13.14-.99,18.59-2.94,5.57-1.99,10.02-5.2,13.25-9.52,3.24-4.35,4.89-10.05,4.89-16.94,0-4.52-.94-8.32-2.78-11.3-1.82-2.93-4.25-5.36-7.22-7.22-2.89-1.81-6.12-3.25-9.61-4.29-3.42-1.02-6.88-1.86-10.28-2.48-3.35-.62-6.44-1.26-9.19-1.91-2.64-.62-4.79-1.39-6.37-2.29-1.64-.93-1.83-2.02-1.83-2.75,0-.55.25-1.08.76-1.62.59-.62,1.57-1.14,2.91-1.53,1.45-.42,3.29-.64,5.47-.64s4.03.34,5.33,1c1.27.65,2.15,1.45,2.72,2.45.58,1.03.86,2.09.86,3.24v1.92h27.01v-2.87c0-.45-.04-.88-.07-1.32h25.56v59.61h28.64v-59.61h26.2v-23.4h-81.15v18.31Z"/><path d="M721.6,602.11c0,3.95-1.05,7.11-3.21,9.65-2.1,2.47-5.22,3.68-9.54,3.68s-7.42-1.2-9.48-3.67c-2.12-2.55-3.16-5.71-3.16-9.66v-48.96h-28.64v49.31c0,7.62,1.68,14.13,5,19.35,3.33,5.24,8.15,9.23,14.34,11.85,6.09,2.59,13.51,3.9,22.05,3.9s15.96-1.31,22.05-3.9c6.19-2.63,10.99-6.62,14.29-11.86,3.28-5.22,4.94-11.73,4.94-19.34v-49.31h-28.64v48.96Z"/><path d="M823.04,563.31c-7.42-6.74-18.27-10.16-32.24-10.16h-36.15v83.01h36.15c13.97,0,24.82-3.42,32.24-10.16,7.46-6.78,11.25-17.33,11.25-31.35s-3.78-24.57-11.25-31.35ZM783.3,575.27h7.04c3.52,0,6.39.62,8.53,1.84,2.11,1.21,3.62,2.93,4.63,5.25,1.04,2.41,1.57,5.37,1.57,8.8v6.99c0,3.43-.53,6.39-1.57,8.79-1.01,2.33-2.52,4.05-4.63,5.25-2.13,1.22-5,1.84-8.53,1.84h-7.04v-38.77Z"/><rect x="838.25" y="553.15" width="28.64" height="83.01"/><path d="M948.38,562.62c-7.85-7.21-18.91-10.86-32.88-10.86s-25.02,3.66-32.83,10.87c-7.84,7.24-11.82,18.02-11.82,32.04s3.98,24.8,11.82,32.04c7.81,7.21,18.86,10.87,32.83,10.87s25.04-3.65,32.88-10.86c7.88-7.24,11.88-18.02,11.88-32.04s-4-24.8-11.88-32.04ZM900.07,590.93c0-3.43.58-6.48,1.74-9.07,1.13-2.54,2.79-4.46,5.08-5.87,2.28-1.4,5.17-2.11,8.61-2.11s6.42.71,8.66,2.11c2.23,1.39,3.94,3.38,5.1,5.89,1.19,2.59,1.79,5.64,1.79,9.06v7.45c0,3.42-.6,6.47-1.79,9.06-1.15,2.52-2.87,4.5-5.1,5.89-2.24,1.4-5.15,2.11-8.66,2.11s-6.33-.71-8.61-2.11c-2.26-1.39-3.97-3.36-5.08-5.87-1.15-2.59-1.74-5.64-1.74-9.07v-7.45Z"/><path d="M1037.06,596.86c-1.82-2.93-4.25-5.36-7.22-7.22-2.89-1.81-6.12-3.25-9.61-4.29-3.42-1.02-6.88-1.86-10.28-2.48-3.35-.62-6.44-1.26-9.19-1.91-2.64-.62-4.79-1.39-6.37-2.29-1.64-.93-1.83-2.02-1.83-2.75,0-.55.25-1.08.76-1.62.59-.62,1.57-1.14,2.91-1.53,1.45-.42,3.29-.64,5.47-.64s4.03.34,5.33,1c1.27.65,2.15,1.45,2.72,2.45.58,1.03.86,2.09.86,3.24v1.92h27.01v-2.87c-.08-6.08-1.87-11.12-5.32-14.98-3.38-3.78-7.9-6.63-13.44-8.45-5.44-1.79-11.53-2.69-18.09-2.69-4.81,0-9.48.48-13.87,1.43-4.44.96-8.47,2.51-11.97,4.6-3.57,2.14-6.43,4.97-8.48,8.42-2.07,3.47-3.12,7.72-3.12,12.62s.93,8.63,2.76,11.79c1.81,3.13,4.23,5.72,7.21,7.7,2.89,1.93,6.13,3.48,9.62,4.6,3.42,1.1,6.89,2,10.3,2.66,3.39.66,6.49,1.31,9.22,1.91,2.64.59,4.77,1.34,6.35,2.23,1.64.93,1.83,1.95,1.83,2.63s-.14,1.25-.43,1.67c-.32.46-.77.82-1.36,1.1-.7.34-1.49.59-2.34.76-.89.18-1.83.29-2.8.32-3.69.14-6.71,0-9.3-.55-1.66-.36-2.94-1.04-3.81-2.04-.84-.96-1.27-2.44-1.27-4.4v-.76c0-.15.02-.33.07-.51l.46-1.81h-27.34l-.28,1.1c-.11.42-.16.84-.16,1.23v.64c0,5.59,1.1,10.32,3.28,14.06,2.18,3.75,5.23,6.71,9.06,8.81,3.73,2.05,8.12,3.51,13.03,4.35,4.83.83,10.11,1.24,15.67,1.24,6.89,0,13.14-.99,18.59-2.94,5.57-1.99,10.02-5.2,13.25-9.52,3.24-4.35,4.89-10.05,4.89-16.94,0-4.52-.94-8.32-2.78-11.3Z"/><path d="M1073.64,551.76c-11.65,0-21.12,9.47-21.12,21.12s9.47,21.14,21.12,21.14,21.14-9.49,21.14-21.14-9.49-21.12-21.14-21.12ZM1073.64,589.48c-9.15,0-16.58-7.45-16.58-16.6s7.44-16.58,16.58-16.58,16.6,7.44,16.6,16.58-7.45,16.6-16.6,16.6Z"/><polygon points="1082.53 563.23 1082.53 567.34 1075.84 567.34 1075.84 584.39 1071.39 584.39 1071.39 567.34 1064.74 567.34 1064.74 563.23 1082.53 563.23"/></g></defs></svg>
+<main>
+<header class="top"><a class="lk" href="/" aria-label="TOTAL STUDIOS"><svg class="logo" viewBox="135.3 448.8 918.8 291.6" role="img" aria-label="TOTAL STUDIOS"><use href="#lgp"/></svg></a>
+<div class="tr"><button type="button" id="out" hidden data-i="out">Quitter</button><div class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr" aria-pressed="true">FR</button> / <button type="button" data-l="en" aria-pressed="false">EN</button></div></div></header>
+
+<section id="lgn" hidden>
+<h1 data-i="h">Archive</h1>
+<p data-i="intro">Récupération des photos et des vidéos. Courriel et code reçu de TOTAL STUDIOS.</p>
+<form id="cf" autocomplete="off" novalidate>
+<input id="mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" placeholder="Courriel" aria-label="Courriel" required>
+<input id="code" name="code" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="11" placeholder="XXX-XXX-XXX" aria-label="Code" required>
+<label class="cg"><input type="checkbox" id="news"><span data-i="news">Recevoir les nouvelles de TOTAL STUDIOS (facultatif).</span></label>
+<p class="t nt" data-i="cons">Le courriel sert à transmettre les photos.</p>
+<div class="er" id="er" role="alert"></div>
+<button class="bt" id="go" type="submit" data-i="go">Accéder</button>
+</form>
+</section>
+
+<section id="br" hidden>
+<div class="hd"><h1 id="nm"></h1></div>
+<nav class="bc" id="bc" aria-label="Dossiers"></nav>
+<div class="sf" id="sf"></div>
+<div class="bar" id="bar" hidden>
+<button class="bt s" type="button" id="all" data-i="all">Tout sélectionner</button>
+<button class="bt s" type="button" id="dls" disabled></button>
+<button class="bt s" type="button" id="dlz" data-i="zip">Télécharger le dossier (.zip)</button>
+<span class="t" id="pr"></span>
+</div>
+<div class="gr" id="gr"></div>
+<p class="em" id="em" hidden></p>
+</section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true">
+<div class="lt"><span class="t" id="lc"></span><span class="nm" id="ln"></span><a id="ld" href="#" data-i="dl">Télécharger</a><button type="button" id="lx" data-i="close">Fermer</button></div>
+<div class="lm" id="lm"></div>
+</div>
+<div class="pg" id="pgm" hidden></div>
+<footer>TOTAL STUDIOS · Montréal</footer>
+</main>
+<script>
+const D={fr:{out:'Quitter',h:'Archive',intro:'Récupération des photos et des vidéos. Courriel et code reçu de TOTAL STUDIOS.',news:'Recevoir les nouvelles de TOTAL STUDIOS (facultatif).',cons:'Le courriel sert à transmettre les photos.',mailbad:'Courriel invalide',go:'Accéder',all:'Tout sélectionner',none:'Tout désélectionner',zip:'Télécharger le dossier (.zip)',dl:'Télécharger',close:'Fermer',sel:n=>n?`Télécharger la sélection (${n})`:'Télécharger la sélection',home:'Accueil',files:n=>n+(n>1?' fichiers':' fichier'),empty:'Ce dossier est vide.',none0:'Aucun fichier pour le moment. Les photos apparaîtront ici dès qu’elles seront prêtes.',bad:'Code invalide',many:'Trop d’essais. Réessayer dans quelques minutes.',exp:'Session expirée. Saisir de nouveau le code.',net:'Connexion impossible. Réessayer.',big:'Dossier volumineux. Sélectionner une partie des fichiers pour les télécharger.',prep:(a,b)=>`Préparation ${a} / ${b}`,send:(a,b)=>`Téléchargement ${a} / ${b}`,video:'Vidéo',ok:'Terminé',unav:'Service temporairement indisponible.'},
+en:{out:'Sign out',h:'Archive',intro:'Photo and video retrieval. Email and the code received from TOTAL STUDIOS.',news:'Receive news from TOTAL STUDIOS (optional).',cons:'The email is used to send the files and to write about them.',mailbad:'Invalid email',go:'Enter',all:'Select all',none:'Deselect all',zip:'Download folder (.zip)',dl:'Download',close:'Close',sel:n=>n?`Download selection (${n})`:'Download selection',home:'Home',files:n=>n+(n>1?' files':' file'),empty:'This folder is empty.',none0:'No files yet. Photos will appear here as soon as they are ready.',bad:'Invalid code',many:'Too many attempts. Try again in a few minutes.',exp:'Session expired. Enter the code again.',net:'Connection failed. Try again.',big:'Large folder. Select part of the files to download them.',prep:(a,b)=>`Preparing ${a} / ${b}`,send:(a,b)=>`Downloading ${a} / ${b}`,video:'Video',ok:'Done',unav:'Service temporarily unavailable.'}};
+let lang='fr';try{lang=localStorage.getItem('lg')||((navigator.language||'').startsWith('en')?'en':'fr')}catch(_){}
+const $=s=>document.querySelector(s),T=k=>D[lang][k];
+const state={folders:[],cur:'',items:[],sel:new Set(),urls:{},open:-1,busy:false};
+function L(l){lang=l;document.documentElement.lang=l=='en'?'en-CA':'fr-CA';document.querySelectorAll('[data-i]').forEach(e=>{const v=D[l][e.dataset.i];if(typeof v=='string')e.textContent=v});document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));try{localStorage.setItem('lg',l)}catch(_){}if(!$('#br').hidden)render();}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>L(b.dataset.l));
+async function api(p,o){try{const r=await fetch('/api/galerie/'+p,{credentials:'same-origin',...o});let d={};try{d=await r.json()}catch(_){}return{ok:r.ok,s:r.status,d}}catch(_){return{ok:false,s:0,d:{}}}}
+const fmtB=b=>b>=1073741824?(b/1073741824).toFixed(1).replace('.',',')+' Go':b>=1048576?Math.round(b/1048576)+' Mo':Math.max(1,Math.round(b/1024))+' Ko';
+function show(which){$('#lgn').hidden=which!='lg';$('#br').hidden=which!='br';$('#out').hidden=which!='br'}
+function login(msg){state.items=[];state.sel.clear();closeLb();show('lg');$('#er').textContent=msg||'';$('#code').value='';setTimeout(()=>$('#mail').focus(),50)}
+$('#code').addEventListener('input',e=>{let v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,9);e.target.value=v.replace(/(.{3})(?=.)/g,'$1-')});
+$('#cf').onsubmit=async e=>{e.preventDefault();const em=$('#mail').value.trim(),v=$('#code').value.replace(/-/g,'');if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){$('#er').textContent=T('mailbad');$('#mail').focus();return}if(v.length<9){$('#er').textContent=T('bad');return}
+$('#go').disabled=true;$('#er').textContent='';const r=await api('session',{method:'POST',body:JSON.stringify({code:v,email:em,news:$('#news').checked})});$('#go').disabled=false;
+if(r.ok){$('#nm').textContent=r.d.name||'';await boot()}else $('#er').textContent=r.s==429?T('many'):r.s==0?T('net'):r.d&&r.d.field=='email'?T('mailbad'):T('bad')};
+$('#out').onclick=async()=>{await api('logout',{method:'POST'});location.hash='';login('')};
+async function boot(){const r=await api('tree');if(r.s==401){login('');return}if(!r.ok){show('lg');$('#er').textContent=T('unav');return}
+$('#nm').textContent=r.d.name||'';state.folders=r.d.folders||[];show('br');await go()}
+function pathFromHash(){try{return decodeURIComponent(location.hash.slice(1))}catch(_){return''}}
+async function go(){state.cur=pathFromHash();state.sel.clear();state.items=[];state.urls={};
+if(state.folders.some(f=>f.path==state.cur)){const r=await api('folder?path='+encodeURIComponent(state.cur));if(r.s==401){login(T('exp'));return}state.items=r.d.items||[]}
+render()}
+addEventListener('hashchange',()=>{if(!$('#br').hidden)go()});
+function children(){const base=state.cur?state.cur+'/':'',m=new Map();for(const f of state.folders){if(!f.path.startsWith(base)||f.path==state.cur)continue;const seg=f.path.slice(base.length).split('/')[0],x=m.get(seg)||{n:0,b:0};x.n+=f.n;x.b+=f.b;m.set(seg,x)}
+const a=[...m].map(([name,v])=>({name,...v}));const num=a.every(x=>/^\d/.test(x.name));a.sort((p,q)=>p.name.localeCompare(q.name,'fr',{numeric:true}));if(num)a.reverse();return a}
+function render(){const bc=$('#bc');bc.textContent='';const segs=state.cur?state.cur.split('/'):[];
+const root=document.createElement(segs.length?'button':'b');root.textContent=T('home');if(segs.length){root.type='button';root.onclick=()=>{location.hash=''}}bc.append(root);
+segs.forEach((s,i)=>{bc.append(' / ');const last=i==segs.length-1,e=document.createElement(last?'b':'button');e.textContent=s;if(!last){e.type='button';e.onclick=()=>{location.hash='#'+encodeURIComponent(segs.slice(0,i+1).join('/'))}}bc.append(e)});
+const sf=$('#sf');sf.textContent='';for(const c of children()){const b=document.createElement('button'),a=document.createElement('span'),t=document.createElement('span');b.type='button';a.textContent=c.name;t.className='t';t.textContent=T('files')(c.n)+' · '+fmtB(c.b);b.append(a,t);b.onclick=()=>{location.hash='#'+encodeURIComponent((state.cur?state.cur+'/':'')+c.name)};sf.append(b)}
+const gr=$('#gr');gr.textContent='';const has=state.items.length>0;$('#bar').hidden=!has;
+for(const it of state.items){const b=document.createElement('button');b.type='button';b.className='ti'+(state.sel.has(it.id)?' sel':'');b.dataset.id=it.id;b.setAttribute('aria-label',it.n);
+if(it.t){const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.alt=it.n;im.src=it.t;im.onerror=()=>{im.remove();ph(b,it)};b.append(im)}else ph(b,it);
+if(it.ty=='video'){const v=document.createElement('span');v.className='vd';v.textContent=T('video');b.append(v)}
+const ck=document.createElement('span');ck.className='ck';ck.onclick=ev=>{ev.stopPropagation();toggle(it.id,b)};b.append(ck);b.onclick=()=>openLb(state.items.indexOf(it));gr.append(b)}
+const em=$('#em');em.hidden=true;if(!has&&!sf.children.length){em.hidden=false;em.textContent=state.folders.length?T('empty'):T('none0')}
+if(state.sel.size)gr.classList.add('hs');else gr.classList.remove('hs');upd()}
+function ph(b,it){const p=document.createElement('span');p.className='ph';p.textContent=it.n;b.prepend(p)}
+function toggle(id,b){state.sel.has(id)?state.sel.delete(id):state.sel.add(id);b.classList.toggle('sel',state.sel.has(id));$('#gr').classList.toggle('hs',state.sel.size>0);upd()}
+function upd(){const n=state.sel.size;$('#dls').textContent=T('sel')(n);$('#dls').disabled=!n||state.busy;$('#dlz').disabled=state.busy;$('#all').textContent=n==state.items.length&&n?T('none'):T('all')}
+$('#all').onclick=()=>{if(state.sel.size==state.items.length)state.sel.clear();else state.items.forEach(i=>state.sel.add(i.id));document.querySelectorAll('.ti').forEach(b=>b.classList.toggle('sel',state.sel.has(b.dataset.id)));$('#gr').classList.toggle('hs',state.sel.size>0);upd()};
+/* URL signées à la demande */
+async function need(ids){const miss=ids.filter(i=>!state.urls[i]);for(let i=0;i<miss.length;i+=200){const r=await api('urls',{method:'POST',body:JSON.stringify({path:state.cur,ids:miss.slice(i,i+200)})});if(r.s==401){login(T('exp'));throw 0}if(!r.ok)throw 1;Object.assign(state.urls,r.d.urls)}}
+/* visionneuse */
+async function openLb(i){state.open=i;$('#lb').hidden=false;document.body.style.overflow='hidden';await showLb()}
+function closeLb(){state.open=-1;$('#lb').hidden=true;$('#lm').textContent='';document.body.style.overflow=''}
+async function showLb(){const it=state.items[state.open];if(!it)return;$('#lc').textContent=`${state.open+1} / ${state.items.length}`;$('#ln').textContent=it.n;const lm=$('#lm');lm.textContent='';
+try{await need([it.id])}catch(_){return}const u=state.urls[it.id],idx=state.open;if(idx!=state.open)return;
+$('#ld').href=u.o;$('#ld').setAttribute('download',it.n);
+if(it.ty=='video'){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.src=u.s;if(it.t)v.poster=state.items[idx].t;lm.append(v)}
+else if(it.ty=='image'){const im=document.createElement('img');im.alt=it.n;im.src=u.p||it.t||u.o;lm.append(im)}
+else{const p=document.createElement('span');p.className='t';p.textContent=it.n;lm.append(p)}
+for(const [cls,d,ch] of [['p',-1,'←'],['n',1,'→']]){const b=document.createElement('button');b.type='button';b.className='nv '+cls;b.textContent=ch;b.setAttribute('aria-label',d<0?'‹':'›');b.onclick=()=>step(d);lm.append(b)}
+const nx=state.items[idx+1],pv=state.items[idx-1];need([nx&&nx.id,pv&&pv.id].filter(Boolean)).then(()=>{for(const x of [nx,pv])if(x&&x.ty=='image'&&state.urls[x.id]&&state.urls[x.id].p)new Image().src=state.urls[x.id].p}).catch(()=>{})}
+function step(d){const n=state.open+d;if(n<0||n>=state.items.length)return;state.open=n;showLb()}
+$('#lx').onclick=closeLb;
+addEventListener('keydown',e=>{if($('#lb').hidden)return;if(e.key=='Escape')closeLb();else if(e.key=='ArrowRight')step(1);else if(e.key=='ArrowLeft')step(-1)});
+let tx=0;$('#lm').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('#lm').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)step(d<0?1:-1)},{passive:true});
+/* téléchargements */
+const msg=t=>{$('#pr').textContent=t||''};
+function setBusy(b){state.busy=b;upd()}
+$('#dls').onclick=async()=>{const ids=state.items.filter(i=>state.sel.has(i.id)).map(i=>i.id);if(!ids.length)return;setBusy(true);
+try{await need(ids);let k=0;for(const id of ids){const a=document.createElement('a');a.href=state.urls[id].o;a.download='';a.rel='noopener';document.body.append(a);a.click();a.remove();msg(T('send')(++k,ids.length));await new Promise(r=>setTimeout(r,450))}msg(T('ok'))}catch(_){msg(T('net'))}setBusy(false)};
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=-1;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0}
+function zipBlob(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xffff,dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xffff;
+for(const f of files){const nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+parts.push(h.buffer,nm,f.data);const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,dt,true);c.setUint16(14,dd,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);cd.push(c.buffer,nm);off+=30+nm.length+sz}
+let cl=0;for(const p of cd)cl+=p.byteLength;const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);return new Blob([...parts,...cd,e.buffer],{type:'application/zip'})}
+$('#dlz').onclick=async()=>{const items=state.items;if(!items.length)return;if(items.reduce((a,i)=>a+i.sz,0)>3.5*1073741824){msg(T('big'));return}
+setBusy(true);try{await need(items.map(i=>i.id));const files=[],used=new Set();let k=0;
+for(const it of items){const r=await fetch(state.urls[it.id].o);if(!r.ok)throw 1;const data=new Uint8Array(await r.arrayBuffer());let nm=it.n.replace(/[\\/:*?"<>|]/g,'_'),n=nm,i=1;while(used.has(n.toLowerCase())){const x=nm.lastIndexOf('.');n=x>0?`${nm.slice(0,x)} (${++i})${nm.slice(x)}`:`${nm} (${++i})`}used.add(n.toLowerCase());files.push({name:n,data});msg(T('prep')(++k,items.length))}
+const b=zipBlob(files),a=document.createElement('a'),leaf=(state.cur.split('/').pop()||'photos').replace(/[\\/:*?"<>|]/g,'_');a.href=URL.createObjectURL(b);a.download=leaf+'.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);msg(T('ok'))}catch(_){msg(T('net'))}setBusy(false)};
+L(lang);
+(async()=>{const r=await api('tree');if(r.ok){$('#nm').textContent=r.d.name||'';state.folders=r.d.folders||[];show('br');await go()}else{show('lg');if(r.s==503)$('#er').textContent=T('unav')}})();
+</script>
+</body>
+</html>

@@ -8,6 +8,14 @@
   Cache-Control: public, max-age=604800
 /carte/*
   X-Robots-Tag: noindex, nofollow
+/archive/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+/admin-galerie/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+/api/galerie/*
+  X-Robots-Tag: noindex
 /total-studios.vcf
   Content-Type: text/vcard; charset=utf-8
   X-Robots-Tag: noindex

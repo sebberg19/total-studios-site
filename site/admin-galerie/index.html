@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Administration | Archive</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-blanc.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo.woff2) format("woff2")}
+@font-face{font-family:"Cascadia Mono";font-weight:300;font-display:swap;src:url(/fonts/cascadia-mono-light.woff2) format("woff2")}
+:root{--k:#000;--w:#fff;--g:#8f8f8f;--l:#2a2a2a;--y:#ccff00;--f:"Archivo",Helvetica,Arial,sans-serif;--mo:"Cascadia Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--k)}
+body{min-height:100svh;background:var(--k);color:var(--w);font:300 14px/1.5 var(--mo);padding:28px clamp(16px,4vw,48px) 80px;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+main{max-width:1100px;margin:0 auto}
+h1{font:900 clamp(26px,5vw,44px)/1 var(--f);font-stretch:125%;text-transform:uppercase;letter-spacing:-.04em;margin-bottom:6px}
+h2{font:900 18px/1.2 var(--f);font-stretch:125%;text-transform:uppercase;letter-spacing:-.03em;margin:34px 0 14px}
+.t{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid var(--w);font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:.2s}
+.bt:hover:not(:disabled){background:var(--y);border-color:var(--y);color:#000}.bt:disabled{opacity:.4;cursor:default}
+.bt.s{border-color:var(--l);color:var(--g)}.bt.s:hover:not(:disabled){background:none;border-color:var(--y);color:var(--y)}
+.bt.d:hover:not(:disabled){background:#ff6b6b;border-color:#ff6b6b;color:#000}
+input,select{background:none;border:1px solid var(--l);padding:11px 12px;border-radius:0;outline:0;min-width:0;width:100%}
+input:focus,select:focus{border-color:var(--w)}select option{background:#000}
+label{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end}
+.tabs{display:flex;gap:24px;margin:26px 0 8px;border-bottom:1px solid var(--l)}
+.tabs button{padding:10px 0;color:var(--g);text-transform:uppercase;letter-spacing:.08em;font-size:12px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--w);border-color:var(--w)}
+.ls>div{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--l)}
+.ls .nm{font:900 15px var(--f);font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;overflow-wrap:anywhere}
+.code{font-size:16px;letter-spacing:.14em;cursor:pointer;user-select:all}.code:hover{color:var(--y)}
+.off{opacity:.45}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.bn{padding:12px 14px;margin:14px 0;border:1px solid var(--y);color:var(--y)}
+.bn.e{border-color:#ff6b6b;color:#ff6b6b}
+.dz{margin-top:14px;border:1px dashed #555;padding:34px 16px;text-align:center;color:var(--g);transition:.2s}
+.dz.on{border-color:var(--y);color:var(--y)}
+.pbar{height:3px;background:var(--l);margin-top:14px}.pbar i{display:block;height:100%;width:0;background:var(--y);transition:width .2s}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:4px;margin-top:14px}
+.ti{position:relative;aspect-ratio:1;background:#0d0d0d;overflow:hidden;display:block;width:100%}
+.ti img{width:100%;height:100%;object-fit:cover;display:block}
+.ti .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;padding:6px;text-align:center;word-break:break-all;color:var(--g)}
+.ti.sel{outline:2px solid var(--y);outline-offset:-2px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--l);vertical-align:top;overflow-wrap:anywhere}th{color:var(--g);font-weight:300;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:700px){.ls>div{grid-template-columns:1fr;gap:8px}.acts{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<main>
+<h1>Archive</h1><p class="t">Administration</p>
+
+<section id="kx" style="max-width:420px;margin-top:40px">
+<form id="kf"><label><span class="t">Clé d’administration</span><input id="key" type="password" autocomplete="current-password" required></label>
+<p class="er t" id="ke" style="color:#ff6b6b;margin:12px 0;min-height:1.4em"></p><button class="bt" type="submit">Entrer</button></form>
+</section>
+
+<section id="ap" hidden>
+<div id="bn" class="bn" hidden></div>
+<div class="tabs" role="tablist"><button role="tab" id="tc" aria-selected="true">Clients</button><button role="tab" id="tl" aria-selected="false">Courriels</button><button id="lo" style="margin-left:auto">Quitter</button></div>
+
+<div id="pc">
+<h2>Nouveau client</h2>
+<form id="nf" class="row"><label><span class="t">Nom (club, équipe ou joueur)</span><input id="nn" maxlength="80" required></label><button class="bt" type="submit">Créer le code</button></form>
+<h2>Clients</h2>
+<div class="ls" id="cl"></div>
+
+<section id="cd" hidden>
+<h2 id="ct"></h2>
+<div id="fo"></div>
+<h2>Ajouter des fichiers</h2>
+<div class="row">
+<label><span class="t">Dossier existant</span><select id="ex"><option value="">Nouveau dossier</option></select></label>
+<label><span class="t">Groupe (facultatif)</span><input id="gp" maxlength="50" placeholder="Saison 2026"></label>
+<label><span class="t">Date</span><input id="dt" type="date"></label>
+<label><span class="t">Titre</span><input id="ti" maxlength="50" placeholder="Match vs Rouge"></label>
+</div>
+<p class="t" style="margin-top:12px">Dossier : <b id="pv" style="color:var(--w);font-weight:300"></b></p>
+<label class="dz" id="dz" tabindex="0">Glissez les fichiers ici ou cliquez pour choisir<input id="fi" type="file" multiple hidden></label>
+<div class="pbar" id="pb" hidden><i></i></div><p class="t" id="ps" style="margin-top:8px"></p>
+</section>
+
+<section id="fv" hidden>
+<h2 id="ft"></h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt s" id="fa">Tout sélectionner</button><button class="bt s d" id="fd" disabled>Supprimer la sélection</button><button class="bt s d" id="fx">Supprimer le dossier</button><button class="bt s" id="fc">Fermer</button></div>
+<div class="gr" id="gr"></div>
+</section>
+</div>
+
+<div id="pl" hidden>
+<h2>Courriels collectés</h2>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="t" id="lc"></span><button class="bt s" id="ce">Exporter en CSV</button></div>
+<table><thead><tr><th>Courriel</th><th>Nouvelles</th><th>Entrées</th><th>Dernière</th><th>Client</th></tr></thead><tbody id="lb"></tbody></table>
+</div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);let KEY='';try{KEY=sessionStorage.getItem('gk')||''}catch(_){}
+const S={clients:[],cur:null,folders:[],view:null,items:[],sel:new Set(),busy:false};
+async function api(p,o={}){try{const r=await fetch('/api/galerie/admin/'+p,{...o,headers:{'x-admin-key':KEY,...(o.body?{'content-type':'application/json'}:{})}});let d={};try{d=await r.json()}catch(_){}return{ok:r.ok,s:r.status,d}}catch(_){return{ok:false,s:0,d:{error:'Connexion impossible'}}}}
+const post=(p,b)=>api(p,{method:'POST',body:JSON.stringify(b)});
+const fmtB=b=>b>=1073741824?(b/1073741824).toFixed(2).replace('.',',')+' Go':b>=1048576?Math.round(b/1048576)+' Mo':Math.max(0,Math.round(b/1024))+' Ko';
+const fmtD=t=>t?new Date(t).toLocaleDateString('fr-CA',{year:'numeric',month:'2-digit',day:'2-digit'}):'';
+function banner(t,err){const b=$('#bn');b.hidden=!t;b.textContent=t||'';b.classList.toggle('e',!!err)}
+$('#kf').onsubmit=async e=>{e.preventDefault();KEY=$('#key').value;const r=await api('state');if(r.ok){try{sessionStorage.setItem('gk',KEY)}catch(_){}start(r.d)}else $('#ke').textContent=r.s==429?'Trop d’essais. Réessayez plus tard.':r.s==0?'Connexion impossible':'Clé invalide'};
+$('#lo').onclick=()=>{try{sessionStorage.removeItem('gk')}catch(_){}KEY='';location.reload()};
+function start(d){$('#kx').hidden=true;$('#ap').hidden=false;S.clients=d.clients;banner(d.ready?'':'Le stockage R2 n’est pas encore configuré : ajoutez les variables dans Netlify (voir le guide). Les codes peuvent être créés, mais les fichiers ne peuvent pas être déposés.',!d.ready);S.ready=d.ready;drawClients()}
+async function reload(){const r=await api('state');if(r.ok){S.clients=r.d.clients;drawClients()}}
+function tab(n){$('#pc').hidden=n!='c';$('#pl').hidden=n!='l';$('#tc').setAttribute('aria-selected',n=='c');$('#tl').setAttribute('aria-selected',n=='l');if(n=='l')leads()}
+$('#tc').onclick=()=>tab('c');$('#tl').onclick=()=>tab('l');
+$('#nf').onsubmit=async e=>{e.preventDefault();const r=await post('client',{name:$('#nn').value});if(r.ok){$('#nn').value='';banner('Code créé : '+r.d.code+' (à donner au client)');await reload()}else banner(r.d.error||'Erreur',true)};
+function drawClients(){const el=$('#cl');el.textContent='';if(!S.clients.length){el.innerHTML='<p class="t" style="padding:14px 0">Aucun client pour le moment.</p>';return}
+for(const c of S.clients){const row=document.createElement('div');if(!c.active)row.classList.add('off');
+const n=document.createElement('div');n.className='nm';n.textContent=c.name;
+const cd=document.createElement('span');cd.className='code';cd.textContent=c.code;cd.title='Copier';cd.onclick=()=>{try{navigator.clipboard.writeText(c.code)}catch(_){}banner('Code copié : '+c.code)};
+const st=document.createElement('span');st.className='t';st.textContent=`${c.files} fichiers · ${c.folders} dossiers · ${fmtB(c.bytes)}`;
+const ac=document.createElement('div');ac.className='acts';
+const mk=(t,f,cls)=>{const b=document.createElement('button');b.className='bt s '+(cls||'');b.textContent=t;b.onclick=f;ac.append(b)};
+mk('Ouvrir',()=>openClient(c));mk(c.active?'Désactiver':'Réactiver',async()=>{await post('client/update',{id:c.id,active:!c.active});reload()});
+mk('Nouveau code',async()=>{if(!confirm('Générer un nouveau code ? L’ancien cessera de fonctionner.'))return;const r=await post('client/update',{id:c.id,regen:true});if(r.ok)banner('Nouveau code : '+r.d.code);reload()});
+row.append(n,cd,st,ac);el.append(row)}}
+async function openClient(c){S.cur=c;S.view=null;$('#fv').hidden=true;$('#cd').hidden=false;$('#ct').textContent=c.name;$('#dt').value=new Date().toISOString().slice(0,10);await loadFolders();$('#cd').scrollIntoView({behavior:'smooth'})}
+async function loadFolders(){const r=await api('folders?client='+S.cur.id);S.folders=r.ok?r.d.folders:[];const fo=$('#fo');fo.textContent='';
+const ex=$('#ex');ex.length=1;for(const f of S.folders.sort((a,b)=>a.path.localeCompare(b.path,'fr',{numeric:true}))){const o=document.createElement('option');o.value=f.path;o.textContent=f.path;ex.append(o);
+const row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--l);flex-wrap:wrap';
+const a=document.createElement('span');a.textContent=f.path;const b=document.createElement('span');b.className='t';b.textContent=`${f.n} fichiers · ${fmtB(f.b)}`;const bt=document.createElement('button');bt.className='bt s';bt.textContent='Voir';bt.onclick=()=>openFolder(f.path);row.append(a,b,bt);fo.append(row)}
+if(!S.folders.length)fo.innerHTML='<p class="t">Aucun dossier pour ce client.</p>';path()}
+function path(){const ex=$('#ex').value;const p=ex||[$('#gp').value.trim(),($('#dt').value+' '+$('#ti').value.trim()).trim()].filter(Boolean).join('/');$('#pv').textContent=p||'(à compléter)';for(const i of ['#gp','#dt','#ti'])$(i).disabled=!!ex;return p}
+for(const i of ['#ex','#gp','#dt','#ti'])$(i).addEventListener('input',path);
+async function openFolder(p){S.view=p;S.sel.clear();const r=await api('folder?client='+S.cur.id+'&path='+encodeURIComponent(p));S.items=r.ok?r.d.items:[];$('#fv').hidden=false;$('#ft').textContent=p;drawGrid();$('#fv').scrollIntoView({behavior:'smooth'})}
+function drawGrid(){const g=$('#gr');g.textContent='';for(const it of S.items){const b=document.createElement('button');b.className='ti'+(S.sel.has(it.id)?' sel':'');b.title=it.n;if(it.t){const i=document.createElement('img');i.src=it.t;i.loading='lazy';i.alt=it.n;i.onerror=()=>{i.remove()};b.append(i)}const p=document.createElement('span');p.className='ph';p.textContent=it.t?'':it.n;if(!it.t)b.append(p);b.onclick=()=>{S.sel.has(it.id)?S.sel.delete(it.id):S.sel.add(it.id);b.classList.toggle('sel');$('#fd').disabled=!S.sel.size};g.append(b)}$('#fd').disabled=!S.sel.size}
+$('#fa').onclick=()=>{S.items.forEach(i=>S.sel.add(i.id));drawGrid()};$('#fc').onclick=()=>{$('#fv').hidden=true};
+$('#fd').onclick=async()=>{if(!S.sel.size||!confirm(`Supprimer ${S.sel.size} fichier(s) définitivement ?`))return;await post('delete',{client:S.cur.id,folder:S.view,ids:[...S.sel]});await openFolder(S.view);await loadFolders();reload()};
+$('#fx').onclick=async()=>{if(!confirm('Supprimer tout le dossier et ses fichiers définitivement ?'))return;await post('delete',{client:S.cur.id,folder:S.view});$('#fv').hidden=true;await loadFolders();reload()};
+/* envoi */
+const dz=$('#dz');$('#fi').onchange=e=>upload([...e.target.files]);
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('on')});dz.addEventListener('dragleave',()=>dz.classList.remove('on'));dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('on');upload([...e.dataTransfer.files])});
+function put(url,blob,onp){return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('PUT',url);x.setRequestHeader('Content-Type',blob.type||'application/octet-stream');let last=0;x.upload.onprogress=e=>{onp&&onp(e.loaded-last);last=e.loaded};x.onload=()=>x.status<300?(onp&&onp(blob.size-last),res()):rej(new Error('PUT '+x.status));x.onerror=()=>rej(new Error('réseau'));x.send(blob)})}
+function toBlob(c,q){return new Promise(r=>c.toBlob(r,'image/jpeg',q))}
+async function shrink(bmp,max,q){const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),w=Math.max(1,Math.round(bmp.width*k)),h=Math.max(1,Math.round(bmp.height*k)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bmp,0,0,w,h);return toBlob(c,q)}
+async function poster(file){return new Promise(res=>{const v=document.createElement('video'),u=URL.createObjectURL(file);let done=false;const fin=b=>{if(done)return;done=true;URL.revokeObjectURL(u);res(b)};v.muted=true;v.preload='metadata';v.playsInline=true;v.src=u;setTimeout(()=>fin(null),8000);v.onerror=()=>fin(null);v.onloadeddata=()=>{v.currentTime=Math.min(1,(v.duration||2)/4)};v.onseeked=async()=>{try{const k=Math.min(1,480/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);const b=await toBlob(c,.72);fin(b?{t:b,w:v.videoWidth,h:v.videoHeight}:null)}catch(_){fin(null)}}})}
+async function prep(f){const o={t:null,p:null,w:0,h:0};try{if(/^image\//.test(f.type)&&!/heic|heif/i.test(f.type)){const b=await createImageBitmap(f,{imageOrientation:'from-image'});o.w=b.width;o.h=b.height;o.t=await shrink(b,480,.72);o.p=await shrink(b,1800,.82);b.close&&b.close()}else if(/^video\//.test(f.type)){const r=await poster(f);if(r){o.t=r.t;o.w=r.w;o.h=r.h}}}catch(_){}return o}
+async function upload(files){files=files.filter(f=>f.size>0);if(!files.length||S.busy)return;const p=path();if(!p||!S.cur){banner('Complétez le dossier (date et titre) avant d’envoyer.',true);return}if(!S.ready){banner('Le stockage R2 n’est pas configuré.',true);return}
+S.busy=true;const total=files.reduce((a,f)=>a+f.size,0);let sent=0,done=0,fail=0;const pb=$('#pb'),bar=pb.firstElementChild,ps=$('#ps');pb.hidden=false;const upd=()=>{bar.style.width=Math.min(100,sent/total*100)+'%';ps.textContent=`${done} / ${files.length} fichiers · ${fmtB(sent)} / ${fmtB(total)}${fail?` · ${fail} échec(s)`:''}`};upd();
+try{for(let i=0;i<files.length;i+=20){const part=files.slice(i,i+20);const r=await post('upload',{client:S.cur.id,folder:p,files:part.map(f=>({name:f.name,type:f.type}))});if(!r.ok)throw new Error(r.d.error||'Erreur');const metas=[];let k=0;
+await Promise.all([0,1,2].map(async()=>{while(k<part.length){const j=k++,f=part[j],it=r.d.items[j];try{const m=await prep(f);await put(it.put.o,f,n=>{sent+=n;upd()});if(it.put.t&&m.t)await put(it.put.t,m.t);if(it.put.p&&m.p)await put(it.put.p,m.p);metas.push({id:it.id,name:f.name,type:f.type,size:f.size,t:!!(it.put.t&&m.t),p:!!(it.put.p&&m.p),w:m.w,h:m.h});done++}catch(e){fail++;console.error(e)}upd()}}));
+if(metas.length){const z=await post('finalize',{client:S.cur.id,folder:p,items:metas});if(!z.ok)throw new Error(z.d.error||'Erreur')}}
+banner(fail?`Terminé avec ${fail} échec(s). Vérifiez la configuration CORS du bucket R2.`:`${done} fichier(s) ajouté(s) à « ${p} ».`,!!fail)}catch(e){banner('Échec : '+e.message,true)}
+S.busy=false;$('#fi').value='';await loadFolders();reload();if(S.view===p)openFolder(p)}
+/* courriels */
+let LEADS=[];async function leads(){const r=await api('leads');LEADS=r.ok?r.d.leads:[];$('#lc').textContent=`${LEADS.length} courriel(s) · ${LEADS.filter(l=>l.news).length} avec consentement aux nouvelles`;const tb=$('#lb');tb.textContent='';for(const l of LEADS){const tr=document.createElement('tr');for(const v of [l.email,l.news?'Oui':'Non',l.n,fmtD(l.last),l.clients.join(', ')]){const td=document.createElement('td');td.textContent=v;tr.append(td)}tb.append(tr)}}
+$('#ce').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const csv='﻿'+['Courriel;Nouvelles;Entrées;Première visite;Dernière visite;Clients',...LEADS.map(l=>[l.email,l.news?'Oui':'Non',l.n,fmtD(l.first),fmtD(l.last),l.clients.join(' / ')].map(q).join(';'))].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='courriels-archive-media.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+if(KEY)api('state').then(r=>{if(r.ok)start(r.d);else{try{sessionStorage.removeItem('gk')}catch(_){}}});
+</script>
+</body>
+</html>

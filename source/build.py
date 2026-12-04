@@ -137,6 +137,14 @@ open(OUT+'/_headers','w').write('''/fonts/*
   Cache-Control: public, max-age=604800
 /carte/*
   X-Robots-Tag: noindex, nofollow
+/archive/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+/admin-galerie/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+/api/galerie/*
+  X-Robots-Tag: noindex
 /total-studios.vcf
   Content-Type: text/vcard; charset=utf-8
   X-Robots-Tag: noindex
@@ -197,6 +205,11 @@ _c=open(ROOT+'/source/carte.html',encoding='utf8').read()
 _d=re.search(r'<svg width="0" height="0" style="position:absolute" aria-hidden="true">.*?</svg>',s,re.S).group(0)
 os.makedirs(OUT+'/carte',exist_ok=True)
 open(OUT+'/carte/index.html','w',encoding='utf8').write(track(_c.replace('{{DEFS}}',_d)))
+# pages privées : archive média (clients) et administration (hors menu, hors sitemap, sans mesure, noindex)
+for _src,_dst in (('archive.html','archive'),('admin-galerie.html','admin-galerie')):
+    _p=open(ROOT+'/source/'+_src,encoding='utf8').read()
+    os.makedirs(OUT+'/'+_dst,exist_ok=True)
+    open(OUT+'/'+_dst+'/index.html','w',encoding='utf8').write(_p.replace('{{DEFS}}',_d))
 open(OUT+'/total-studios.vcf','w',encoding='utf8',newline='').write('BEGIN:VCARD\r\nVERSION:3.0\r\nFN:TOTAL STUDIOS\r\nORG:TOTAL STUDIOS\r\nEMAIL;TYPE=WORK:info@totalstudios.ca\r\nURL:'+DOMAIN+'/\r\nADR;TYPE=WORK:;;;Montréal;QC;;Canada\r\nEND:VCARD\r\n')
 # favicon + og source: logo defs
 m=re.search(r'<svg width="0" height="0" style="position:absolute" aria-hidden="true">.*?</svg>',s,re.S);defs=m.group(0)
