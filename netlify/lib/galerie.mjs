@@ -3,6 +3,7 @@
 // qu'après vérification du code côté serveur.
 import { createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
+import { ingest } from './stats.mjs';
 
 /* ---------- Stockage des métadonnées (Netlify Blobs) ---------- */
 let MEM = null;
@@ -106,6 +107,12 @@ const itemUrls = (cid, it) => ({ o: r2Url('GET', `c/${cid}/${it.id}/o.${it.x}`, 
 
 async function deleteObjects(keys) {
   await Promise.all(keys.map(async k => { try { await fetch(r2Url('DELETE', k, { expires: 300 }), { method: 'DELETE' }); } catch (e) { console.error('suppression', k, e && e.message); } }));
+}
+
+/* ---------- Mesure (rapport du dimanche) ---------- */
+async function track(name, req, context) {
+  if (process.env.GALERIE_MEM) return;
+  try { await ingest(getStore({ name: 'stats', consistency: 'strong' }), { k: 'e', n: name, p: '/archive/' }, { ip: context && context.ip, ua: req.headers.get('user-agent'), geo: context && context.geo }); } catch (e) { console.error('track', e && e.message); }
 }
 
 /* ---------- Gestionnaire ---------- */
@@ -220,6 +227,7 @@ export async function handle(req, context) {
       L.n++; L.last = Date.now(); L.news = L.news || !!sb.news; if (!L.clients.includes(c.id)) L.clients.push(c.id);
       await d.setJSON(lk, L);
     } catch (e) { console.error('lead', e && e.message); }
+    await track('archive_acces', req, context);
     return J({ ok: true, name: c.name }, 200, { 'set-cookie': cookie(await makeToken(d, c.id), 43200) });
   }
   if (route === 'logout') return J({ ok: true }, 200, { 'set-cookie': cookie('', 0) });
@@ -229,6 +237,7 @@ export async function handle(req, context) {
   if (route === 'tree') { const ix = await getIndex(d, c.id); return J({ name: c.name, folders: Object.entries(ix.f).map(([path, v]) => ({ path, ...v })) }); }
   if (route === 'folder') {
     const p = normPath(url.searchParams.get('path')); const f = await getFolder(d, c.id, p);
+    if (f.items.length) await track('archive_dossier', req, context);
     return J({ path: p, items: f.items.map(it => pub(it, c.id)) });
   }
   if (route === 'urls' && req.method === 'POST') {

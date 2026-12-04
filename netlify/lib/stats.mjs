@@ -22,6 +22,8 @@ export const EVENTS = {
   vcard: 'Contact enregistré (vCard)',
   tel: 'Clic sur le téléphone',
   carte_lien: 'Clic sur un lien de la carte',
+  archive_acces: 'Connexion à l’archive',
+  archive_dossier: 'Dossier d’archive ouvert',
 };
 
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|monitor|uptime|curl|wget|python|axios|node-fetch|go-http|java\/|facebookexternalhit|preview/i;
