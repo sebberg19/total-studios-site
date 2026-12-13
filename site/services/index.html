@@ -138,12 +138,12 @@ h1,h2{text-wrap:balance}p,li,dd,.nt{text-wrap:pretty}.rw h2{font-size:clamp(22px
 #ov.on a:nth-of-type(1){transition-delay:.05s}#ov.on a:nth-of-type(2){transition-delay:.1s}#ov.on a:nth-of-type(3){transition-delay:.15s}#ov.on a:nth-of-type(4){transition-delay:.2s}#ov.on a:nth-of-type(5){transition-delay:.25s}#ov.on a:nth-of-type(6){transition-delay:.3s}#ov.on a:nth-of-type(7){transition-delay:.35s}#ov.on .lang{transition-delay:.4s}#ov .lang{opacity:0;transition:opacity .3s ease}#ov.on .lang{opacity:1}
 @media(hover:none){
 .bt,.fl button,.pf button,.ch button,.cg button,.ib,.dl button{transition:background .35s ease,color .35s ease,border-color .35s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
-.bt:active,.fl button:active,.pf button:active,.ch button:active,.cg button:active,.ib:active,.dl button:active{background:var(--y);border-color:var(--y);color:var(--k);transform:scale(.97);transition:none}
-header nav a:active,#mb:active,#mx:active,.ft a:active,.cl dd a:active,.ul:active{color:var(--y);transition:none}
-#ov>a:active{color:var(--y);transform:translateX(6px);transition:transform .1s,color 0s}
-.hp .hg a:active h2{color:var(--y)}.hp .hg a:active{transform:translateX(4px);transition:transform .1s}
+.bt.tp,.fl button.tp,.pf button.tp,.ch button.tp,.cg button.tp,.ib.tp,.dl button.tp{background:var(--y)!important;border-color:var(--y)!important;color:var(--k)!important;transform:scale(.97);transition:none}
+header nav a.tp,#mb.tp,#mx.tp,.ft a.tp,.cl dd a.tp,.ul.tp{color:var(--y)!important;transition:none}
+#ov>a.tp{color:var(--y)!important;transform:translateX(6px)!important;transition:transform .12s,color 0s!important}
+.hp .hg a.tp h2{color:var(--y)!important}.hp .hg a.tp{transform:translateX(4px);transition:transform .1s}
 figure{transition:opacity .4s ease,transform .3s cubic-bezier(.2,.7,.2,1),outline-color .3s;outline:1px solid transparent;outline-offset:-1px}
-figure:active{transform:scale(.97);outline-color:var(--y);transition:transform .1s,outline-color 0s}
+figure.tp{transform:scale(.97);outline-color:var(--y);transition:transform .1s,outline-color 0s}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}.v.on{animation:none}#ov,#ov a,#ov button{transition:none!important}}
 .tp{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px}.tp i{font-style:normal;color:var(--g)}.tp select{-webkit-appearance:none;appearance:none;background:none;border:0;border-bottom:1px solid #333;border-radius:0;padding:6px 6px 10px 0;font:300 14px var(--mo);color:var(--w);cursor:pointer;outline:0;min-width:46px}.tp select:focus{border-bottom-color:var(--y)}.tp option{background:#000;color:#fff}.dr .tp{margin:0}.tp.miss select{border-bottom-color:rgba(204,255,0,.6)}
@@ -238,6 +238,8 @@ function reveal(k){let els=$$('.v.on .w>h1,.v.on .hero h1,.v.on .rw,.v.on figure
 const io=window._io||(window._io=new IntersectionObserver(es=>{let i=0;es.forEach(en=>{if(en.isIntersecting){en.target.style.transitionDelay=Math.min(i++,6)*70+'ms';en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.08}));
 els.forEach(e=>{e.style.transition='none';e.classList.add('rv');e.classList.remove('in');e.style.transitionDelay='';void e.offsetWidth;e.style.transition='';io.observe(e)})}
 addEventListener('hashchange',go);go();
+(()=>{const SEL='.bt,.fl button,.pf button,.ch button,.cg button,.ib,.dl button,header nav a,#mb,#mx,.ft a,.cl dd a,.ul,#ov>a,.hp .hg a,figure';let cur=null,tm=0;const off=()=>{if(cur){const c=cur;tm=setTimeout(()=>c.classList.remove('tp'),160);cur=null}};document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest(SEL);if(!t)return;clearTimeout(tm);if(cur)cur.classList.remove('tp');cur=t;t.classList.add('tp')},{passive:true});['pointerup','pointercancel','pointerleave','scroll'].forEach(n=>document.addEventListener(n,off,{passive:true,capture:true}));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#ov>a');if(!a||a._go||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();e.stopImmediatePropagation();a.classList.add('tp');setTimeout(()=>{a.classList.remove('tp');a._go=1;a.click();a._go=0},190)},true);})();
 $('#mb').onclick=()=>$('#ov').classList.add('on');$('#mx').onclick=()=>$('#ov').classList.remove('on');
 $$('[data-s]').forEach(a=>a.onclick=e=>e.preventDefault());
 const B={p:'ATHLÈTE',pc:false,rev:1,multi:false,dates:new Set(),t:{},sig:'',y:new Date().getFullYear(),m:new Date().getMonth()},PN={'ATHLÈTE':'Athlète',CLUB:'Club',LIGUE:'Ligue'},pad=n=>String(n).padStart(2,'0'),LC=()=>LG=='en'?'en-CA':'fr-CA',fd=(i,o)=>new Intl.DateTimeFormat(LC(),o).format(new Date(i+'T12:00:00'));
