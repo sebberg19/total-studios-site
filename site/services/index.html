@@ -47,7 +47,7 @@ nav a[aria-current]{border-bottom-color:var(--w)}
 .pg{padding-block:clamp(40px,6vw,88px) clamp(56px,8vw,112px)}.pg>.w>h1{margin-bottom:clamp(32px,5vw,64px)}
 .bt{display:inline-block;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:var(--w);padding:14px 26px;font-size:11px;line-height:1;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .bt.s{background:transparent;border-color:var(--w);color:var(--w);padding:16px 22px 16px 26px;display:inline-flex;align-items:center;gap:18px;font-size:12px}.bt.s:after{content:"\2192";font-size:15px;letter-spacing:0;transition:transform .14s}
-.m{aspect-ratio:var(--a,4/5);background:#0d0d0d}
+.m{aspect-ratio:var(--a,4/5);background:#0d0d0d;overflow:hidden}.m img{width:100%;height:100%;object-fit:cover;display:block}
 figure{margin:0}figcaption{margin-top:10px}
 .hero{position:relative;min-height:calc(86svh - 72px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:clamp(28px,4vw,48px);overflow:hidden}
 .hero .m{position:absolute;inset:0;aspect-ratio:auto}.hero .m span{position:absolute;left:var(--m);top:24px}
@@ -190,7 +190,7 @@ header .w{grid-template-columns:1fr auto}nav{display:none}#mb{display:block}
 </section>
 
 <section class="v pg" id="galerie" hidden aria-hidden="true"><div class="w"><h1>Galerie média</h1>
-<div class="fl" id="fl"><button class="on" data-c="">Tout</button><button data-c="photo">Photo</button><button data-c="vidéo">Vidéo</button></div>
+<div class="fl" id="fl" hidden><button class="on" data-c="">Tout</button><button data-c="photo">Photo</button><button data-c="vidéo">Vidéo</button></div>
 <div class="g3 gg" id="gg"></div></div></section>
 
 <section class="v pg on" id="services"><div class="w"><h1>Services</h1><div class="sr"><h2>Notre approche</h2><div><p>Nous nous déplaçons, nous prenons les photos et les vidéos, puis nous faisons le tri, la retouche et l’étalonnage.</p><p>Livraison environ 48 heures après la session.</p></div></div><div class="sr"><h2>Athlètes et clubs</h2><div><p>Athlètes, clubs, équipes et ligues, tout au long de la saison.</p></div></div><div class="sr"><h2><span>Photographie</span><span>Vidéographie</span></h2><div><p>Portraits, matchs et événements, en photo et en vidéo.</p></div></div><div class="sr"><h2>Contenu digital</h2><div><p>Publications, identité visuelle et affiches.</p></div></div><div class="sr"><h2>Tarifs</h2><div><p>Selon vos besoins, dans un devis détaillé.</p><a class="bt s" href="/reserver/">Réserver</a></div></div></div></section>
@@ -330,9 +330,10 @@ g('h').textContent=B.multi?(()=>{const v=ds.map(d=>B.t[d]||'');return !v.some(Bo
 {const vi=[$('#adr').value.trim(),$('#ville').value.trim()].filter(Boolean).join(', '),te=$('#terrain').value.trim();g('l').textContent=(vi||te)?[vi,te&&tr2('Terrain')+' '+te].filter(Boolean).join(' · '):dash}
 const sg=B.multi+'|'+ds.join();if(sg!==B.sig){B.sig=sg;$('#tg').hidden=B.multi;$('#th').hidden=!B.multi;$('#tm').disabled=B.multi;$('#dl').innerHTML=B.multi?ds.map(d=>'<div class="dr"><span class="dn">'+fd(d,{weekday:'short',day:'numeric',month:'short'})+'</span>'+tp('data-r="'+d+'"',B.t[d]||'')+'<button type="button" class="rm" data-r="'+d+'" aria-label="Retirer">×</button></div>').join(''):''}$('#same').hidden=!(B.multi&&ds.length>1)}
 window.onLang=()=>{B.sig='';renderCal();setP(B.p)};window.__onLang0=()=>{B.sig='';renderCal();setP(B.p)};
-const n={},fg=(c,a,w)=>{n[c]=(n[c]||0)+1;return`<figure data-c="${c}"${w?' class="w2"':''}><div class="m" style="--a:${a}"></div><figcaption class="t">${c} ${String(n[c]).padStart(2,'0')}</figcaption></figure>`};
-$('#gg').innerHTML=[['photo','4/5'],['photo','4/5'],['vidéo','16/9',1],['photo','4/5'],['photo','4/5'],['photo','4/5'],['photo','4/5'],['vidéo','16/9',1],['photo','4/5']].map(x=>fg(...x)).join('');
-$('#pv').innerHTML=[1,2,3].map(i=>`<figure><div class="m" style="--a:4/3"></div><figcaption class="t">photo 0${i}</figcaption></figure>`).join('');
+const PH=[['p01','35% 50%',1],['p03','45% 40%'],['p02','53% 50%'],['p04','50% 50%'],['p05','50% 45%'],['p06','10% 50%'],['p07','55% 50%'],['p08','50% 40%']],
+im=(k,o,a)=>`<figure data-c="photo"><div class="m" style="--a:${a}"><img src="/photos/${k}.jpg" alt="" loading="lazy" decoding="async" style="object-position:${o}"></div></figure>`;
+$('#gg').innerHTML=PH.map(x=>{const f=im(x[0],x[1],x[2]?'13/8':'4/5');return x[2]?f.replace('<figure ','<figure class="w2" '):f}).join('');
+$('#pv').innerHTML=['p02','p03','p01'].map(k=>{const x=PH.find(y=>y[0]==k);return im(k,x[1],'4/3')}).join('');
 $$('#fl button').forEach(b=>b.onclick=()=>{$$('#fl button').forEach(x=>x.classList.toggle('on',x==b));$$('#gg figure').forEach(t=>t.style.display=!b.dataset.c||t.dataset.c==b.dataset.c?'':'none')});
 $('#f').addEventListener('input',()=>{rc();adv()});$('#f').addEventListener('input',e=>(e.target.closest('.fd')||e.target.parentElement).classList.remove('miss'));$('#cal').addEventListener('click',()=>$('#cal').classList.remove('miss'));
 $('#thn').onclick=()=>{$('#thx').hidden=true;$('#f').hidden=false;const sm=$('.fm .in .sm');sm&&(sm.hidden=false);$('#f').scrollIntoView({behavior:'smooth',block:'start'})};
