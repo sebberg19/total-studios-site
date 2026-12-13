@@ -140,7 +140,7 @@ h1,h2{text-wrap:balance}p,li,dd,.nt{text-wrap:pretty}.rw h2{font-size:clamp(22px
 .bt,.fl button,.pf button,.ch button,.cg button,.ib,.dl button{transition:background .35s ease,color .35s ease,border-color .35s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
 .bt.tp,.fl button.tp,.pf button.tp,.ch button.tp,.cg button.tp,.ib.tp,.dl button.tp{background:var(--y)!important;border-color:var(--y)!important;color:var(--k)!important;transform:scale(.97);transition:none}
 header nav a.tp,#mb.tp,#mx.tp,.ft a.tp,.cl dd a.tp,.ul.tp{color:var(--y)!important;transition:none}
-#ov>a.tp{color:var(--y)!important;transform:translateX(6px)!important;transition:transform .12s,color 0s!important}
+#ov>a{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),color .3s ease}#ov>a.tp{color:var(--y)!important;transform:translateX(10px)!important}#ov.go>a:not(.tp){opacity:.22!important;transition:opacity .3s ease}
 .hp .hg a.tp h2{color:var(--y)!important}.hp .hg a.tp{transform:translateX(4px);transition:transform .1s}
 figure{transition:opacity .4s ease,transform .3s cubic-bezier(.2,.7,.2,1),outline-color .3s;outline:1px solid transparent;outline-offset:-1px}
 figure.tp{transform:scale(.97);outline-color:var(--y);transition:transform .1s,outline-color 0s}
@@ -239,7 +239,7 @@ const io=window._io||(window._io=new IntersectionObserver(es=>{let i=0;es.forEac
 els.forEach(e=>{e.style.transition='none';e.classList.add('rv');e.classList.remove('in');e.style.transitionDelay='';void e.offsetWidth;e.style.transition='';io.observe(e)})}
 addEventListener('hashchange',go);go();
 (()=>{const SEL='.bt,.fl button,.pf button,.ch button,.cg button,.ib,.dl button,header nav a,#mb,#mx,.ft a,.cl dd a,.ul,#ov>a,.hp .hg a,figure';let cur=null,tm=0;const off=()=>{if(cur){const c=cur;tm=setTimeout(()=>c.classList.remove('tp'),160);cur=null}};document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest(SEL);if(!t)return;clearTimeout(tm);if(cur)cur.classList.remove('tp');cur=t;t.classList.add('tp')},{passive:true});['pointerup','pointercancel','pointerleave','scroll'].forEach(n=>document.addEventListener(n,off,{passive:true,capture:true}));
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#ov>a');if(!a||a._go||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();e.stopImmediatePropagation();a.classList.add('tp');setTimeout(()=>{a.classList.remove('tp');a._go=1;a.click();a._go=0},190)},true);})();
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#ov>a');if(!a||a._go||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();e.stopImmediatePropagation();const ov=a.parentNode;a.classList.add('tp');ov.classList.add('go');setTimeout(()=>{a._go=1;a.click();a._go=0;setTimeout(()=>{a.classList.remove('tp');ov.classList.remove('go')},400)},340)},true);})();
 $('#mb').onclick=()=>$('#ov').classList.add('on');$('#mx').onclick=()=>$('#ov').classList.remove('on');
 $$('[data-s]').forEach(a=>a.onclick=e=>e.preventDefault());
 const B={p:'ATHLÈTE',pc:false,rev:1,multi:false,dates:new Set(),t:{},sig:'',y:new Date().getFullYear(),m:new Date().getMonth()},PN={'ATHLÈTE':'Athlète',CLUB:'Club',LIGUE:'Ligue'},pad=n=>String(n).padStart(2,'0'),LC=()=>LG=='en'?'en-CA':'fr-CA',fd=(i,o)=>new Intl.DateTimeFormat(LC(),o).format(new Date(i+'T12:00:00'));
