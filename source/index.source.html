@@ -304,7 +304,7 @@ g('h').textContent=B.multi?(()=>{const v=ds.map(d=>B.t[d]||'');return !v.some(Bo
 {const vi=[$('#adr').value.trim(),$('#ville').value.trim()].filter(Boolean).join(', '),te=$('#terrain').value.trim();g('l').textContent=(vi||te)?[vi,te&&tr2('Terrain')+' '+te].filter(Boolean).join(' · '):dash}
 const sg=B.multi+'|'+ds.join();if(sg!==B.sig){B.sig=sg;$('#tg').hidden=B.multi;$('#th').hidden=!B.multi;$('#tm').disabled=B.multi;$('#dl').innerHTML=B.multi?ds.map(d=>'<div class="dr"><span class="dn">'+fd(d,{weekday:'short',day:'numeric',month:'short'})+'</span>'+tp('data-r="'+d+'"',B.t[d]||'')+'<button type="button" class="rm" data-r="'+d+'" aria-label="Retirer">×</button></div>').join(''):''}$('#same').hidden=!(B.multi&&ds.length>1)}
 window.onLang=()=>{B.sig='';renderCal();setP(B.p)};window.__onLang0=()=>{B.sig='';renderCal();setP(B.p)};
-const PH=[['p01','35% 50%',1],['p03','45% 40%'],['p02','53% 50%'],['p04','50% 50%'],['p05','50% 45%'],['p06','10% 50%'],['p07','55% 50%'],['p08','50% 40%']],
+const PH=[['p01','35% 50%',1],['p03','45% 40%'],['p02','53% 50%'],['p04','50% 50%'],['p05','50% 45%'],['p06','10% 50%'],['p07','55% 50%'],['p08','50% 40%'],['p10','50% 35%'],['p09','60% 55%',1]],
 im=(k,o,a)=>`<figure data-c="photo"><div class="m" style="--a:${a}"><img src="/photos/${k}.jpg" alt="" loading="lazy" decoding="async" style="object-position:${o}"></div></figure>`;
 $('#gg').innerHTML=PH.map(x=>{const f=im(x[0],x[1],x[2]?'13/8':'4/5');return x[2]?f.replace('<figure ','<figure class="w2" '):f}).join('');
 $('#pv').innerHTML=[['p02','53% 50%'],['p03','45% 14%'],['p01','35% 55%']].map(x=>im(x[0],x[1],'4/3')).join('');
