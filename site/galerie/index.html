@@ -236,15 +236,15 @@ function reveal(k){let els=$$('.v.on .w>h1,.v.on .hero h1,.v.on .rw,.v.on figure
 const io=window._io||(window._io=new IntersectionObserver(es=>{let i=0;es.forEach(en=>{if(en.isIntersecting){en.target.style.transitionDelay=Math.min(i++,6)*70+'ms';en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.08}));
 els.forEach(e=>{e.style.transition='none';e.classList.add('rv');e.classList.remove('in');e.style.transitionDelay='';void e.offsetWidth;e.style.transition='';io.observe(e)})}
 addEventListener('hashchange',go);go();
-(()=>{let S=null,Y0=0;
+(()=>{let S=null,Y0=0,P=0;
 const fl=(g,fn)=>{const fs=[...g.querySelectorAll('figure')],ms=fs.map(f=>f.querySelector('.m')),sy=scrollY,A=ms.map(m=>{const r=m.getBoundingClientRect();return{x:r.left,y:r.top+sy,w:r.width}});
 ms.forEach(m=>{m.style.transition='none';m.style.transform=''});fn();const sy2=scrollY;
 ms.forEach((m,i)=>{const r=m.getBoundingClientRect(),k=A[i].w/r.width,dx=A[i].x-r.left,dy=(A[i].y-sy)-r.top;m.style.transformOrigin='0 0';m.style.transform=`translate(${dx}px,${dy}px) scale(${k})`});
 g.offsetWidth;requestAnimationFrame(()=>{ms.forEach(m=>{m.style.transition='transform .6s cubic-bezier(.2,.7,.2,1)';m.style.transform=''});setTimeout(()=>ms.forEach(m=>{m.style.transition='';m.style.transformOrigin=''}),650)})};
 const size=f=>{const m=f.querySelector('.m'),a=(m.style.getPropertyValue('--a')||'4/5').split('/'),q=a[0]/a[1];m.style.width=Math.min(f.parentNode.clientWidth,(innerHeight-120)*q)+'px'};
 const unsize=f=>{f.querySelector('.m').style.width=''};
-const reset=()=>{if(!S)return;const f=S,g=f.parentNode;S=null;fl(g,()=>{g.classList.remove('fo');f.classList.remove('sel');unsize(f)})};
-const pick=f=>{if(S===f){reset();return}const g=f.parentNode;
+const reset=()=>{if(!S)return;const f=S,g=f.parentNode;S=null;fl(g,()=>{g.classList.remove('fo');f.classList.remove('sel');unsize(f);const m=f.querySelector('.m');scrollTo({top:Math.max(0,scrollY+m.getBoundingClientRect().top-P),behavior:'instant'})})};
+const pick=f=>{if(S===f){reset();return}const g=f.parentNode;if(!S)P=f.querySelector('.m').getBoundingClientRect().top;
 fl(g,()=>{if(S){S.classList.remove('sel');unsize(S)}S=f;g.classList.add('fo');f.classList.add('sel');size(f);
 const r=f.getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+r.top+r.height/2-innerHeight/2),behavior:'instant'});Y0=scrollY})};
 document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('#gg figure,#pv figure');if(f){pick(f);return}reset()});
