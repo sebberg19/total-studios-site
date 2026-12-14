@@ -121,14 +121,6 @@ h1,h2{text-wrap:balance}p,li,dd,.nt{text-wrap:pretty}.rw h2{font-size:clamp(22px
 .rv{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease}.rv.in{opacity:1;transform:none}
 #ov a,#ov button{opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease}#ov.on a,#ov.on button{opacity:1;transform:none}
 #ov.on a:nth-of-type(1){transition-delay:.05s}#ov.on a:nth-of-type(2){transition-delay:.1s}#ov.on a:nth-of-type(3){transition-delay:.15s}#ov.on a:nth-of-type(4){transition-delay:.2s}#ov.on a:nth-of-type(5){transition-delay:.25s}#ov.on a:nth-of-type(6){transition-delay:.3s}#ov.on a:nth-of-type(7){transition-delay:.35s}#ov.on .lang{transition-delay:.4s}#ov .lang{opacity:0;transition:opacity .3s ease}#ov.on .lang{opacity:1}
-#lbx{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:calc(var(--m) + 28px) var(--m) calc(var(--m) + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.97);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s;touch-action:pan-y}
-#lbx.on{opacity:1;visibility:visible;pointer-events:auto}
-#lbi{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;will-change:transform,opacity;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s ease;user-select:none;-webkit-user-drag:none}
-#lbc{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:var(--m);background:none;border:0;color:var(--w);font:300 12px/1 var(--mo);letter-spacing:.14em;text-transform:uppercase;padding:10px 0;cursor:pointer}
-@media(hover:hover){#lbc:hover{color:var(--y)}}
-.gg figure[data-c],#pv figure{cursor:zoom-in}
-body.lb{overflow:hidden}
-@media(prefers-reduced-motion:reduce){#lbi,#lbx{transition-duration:.01s}}
 
 @media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}.v.on{animation:none}#ov,#ov a,#ov button{transition:none!important}}
 .tp{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px}.tp i{font-style:normal;color:var(--g)}.tp select{-webkit-appearance:none;appearance:none;background:none;border:0;border-bottom:1px solid #333;border-radius:0;padding:6px 6px 10px 0;font:300 14px var(--mo);color:var(--w);cursor:pointer;outline:0;min-width:46px}.tp select:focus{border-bottom-color:var(--y)}.tp option{background:#000;color:#fff}.dr .tp{margin:0}.tp.miss select{border-bottom-color:rgba(204,255,0,.6)}
@@ -162,7 +154,6 @@ header .w{grid-template-columns:1fr auto}nav{display:none}#mb{display:block}
 <nav class="r"><a href="#a-propos" data-l="a-propos">À propos</a><a href="#contact" data-l="contact">Contact</a><a href="/archive/">Archive</a><span class="lang"><button type="button" data-lang="fr">FR</button><i>/</i><button type="button" data-lang="en">EN</button></span></nav>
 <button id="mb" aria-label="Ouvrir le menu">Menu</button>
 </div></header>
-<div id="lbx" aria-hidden="true"><button id="lbc" type="button">Fermer</button><img id="lbi" alt=""></div>
 <div id="ov"><button id="mx">Fermer</button><a href="#accueil">Accueil</a><a href="#reserver">Réserver</a><a href="#galerie">Galerie média</a><a href="#services">Services</a><a href="#a-propos">À propos</a><a href="#contact">Contact</a><a href="/archive/">Archive</a><span class="lang"><button type="button" data-lang="fr">FR</button><i>/</i><button type="button" data-lang="en">EN</button></span></div>
 
 <main>
@@ -223,16 +214,6 @@ function reveal(k){let els=$$('.v.on .w>h1,.v.on .hero h1,.v.on .rw,.v.on figure
 const io=window._io||(window._io=new IntersectionObserver(es=>{let i=0;es.forEach(en=>{if(en.isIntersecting){en.target.style.transitionDelay=Math.min(i++,6)*70+'ms';en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.08}));
 els.forEach(e=>{e.style.transition='none';e.classList.add('rv');e.classList.remove('in');e.style.transitionDelay='';void e.offsetWidth;e.style.transition='';io.observe(e)})}
 addEventListener('hashchange',go);go();
-(()=>{const L=$('#lbx'),I=$('#lbi'),C=$('#lbc');let list=[],ix=0,src=null,busy=0;
-const thumb=()=>list[ix]&&list[ix].closest('figure');
-const from=()=>{const t=thumb();if(!t)return null;const r=t.querySelector('.m').getBoundingClientRect(),b=I.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!b.width)return null;return`translate(${r.left+r.width/2-(b.left+b.width/2)}px,${r.top+r.height/2-(b.top+b.height/2)}px) scale(${Math.min(r.width/b.width,r.height/b.height)})`};
-const show=(i,first)=>{ix=(i+list.length)%list.length;I.style.transition='none';I.style.opacity='0';I.style.transform='';I.onload=()=>{I.onload=null;if(first){const f=from();if(f)I.style.transform=f;I.getBoundingClientRect()}I.style.transition='';requestAnimationFrame(()=>{I.style.opacity='1';I.style.transform=''})};I.src=list[ix].currentSrc||list[ix].src;if(I.complete&&I.onload)I.onload()};
-const open=img=>{list=[...img.closest('#gg,#pv').querySelectorAll('figure img')];ix=list.indexOf(img);L.classList.add('on');L.setAttribute('aria-hidden','false');document.body.classList.add('lb');show(ix,1)};
-const close=()=>{if(!L.classList.contains('on'))return;const f=from();L.classList.remove('on');L.setAttribute('aria-hidden','true');document.body.classList.remove('lb');if(f){I.style.transform=f}I.style.opacity='0'};
-const step=d=>{if(list.length<2||busy)return;busy=1;I.style.opacity='0';setTimeout(()=>{show(ix+d);busy=0},180)};
-document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('#gg figure,#pv figure');if(f&&f.querySelector('img')){open(f.querySelector('img'));return}if(e.target===L||e.target===C)close()});
-document.addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key=='Escape')close();else if(e.key=='ArrowRight')step(1);else if(e.key=='ArrowLeft')step(-1)});
-let x0=null,y0=0;L.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});L.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx)*1.5)close()},{passive:true})})();
 $('#mb').onclick=()=>$('#ov').classList.add('on');$('#mx').onclick=()=>$('#ov').classList.remove('on');
 $$('[data-s]').forEach(a=>a.onclick=e=>e.preventDefault());
 const B={p:'ATHLÈTE',pc:false,rev:1,multi:false,dates:new Set(),t:{},sig:'',y:new Date().getFullYear(),m:new Date().getMonth()},PN={'ATHLÈTE':'Athlète',CLUB:'Club',LIGUE:'Ligue'},pad=n=>String(n).padStart(2,'0'),LC=()=>LG=='en'?'en-CA':'fr-CA',fd=(i,o)=>new Intl.DateTimeFormat(LC(),o).format(new Date(i+'T12:00:00'));
