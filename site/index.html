@@ -242,7 +242,7 @@ const mg=Math.max(20,Math.min(56,innerWidth*.04)),k=Math.min((innerWidth-2*mg)/r
 Z.getBoundingClientRect();requestAnimationFrame(()=>{B.classList.add('on');Z.style.transform=`translate(${innerWidth/2-(r.left+r.width/2)}px,${innerHeight/2-(r.top+r.height/2)}px) scale(${k})`});
 B.onclick=Z.onclick=close;};
 const close=()=>{if(!F||busy)return;busy=1;const f=F,b=B,z=Z;b.classList.remove('on');z.style.transform='';document.body.classList.remove('zl');setTimeout(()=>{f.style.visibility='';b.remove();z.remove();F=B=Z=null;busy=0},560)};
-document.querySelectorAll('#gg figure,#pv figure').forEach(f=>{f.onclick=()=>open(f)});
+document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('#gg figure,#pv figure');if(f)open(f)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});window.addEventListener('scroll',()=>{if(F&&Math.abs(scrollY-Y0)>60)close()},{passive:true});})();
 $('#mb').onclick=()=>$('#ov').classList.add('on');$('#mx').onclick=()=>$('#ov').classList.remove('on');
 $$('[data-s]').forEach(a=>a.onclick=e=>e.preventDefault());
