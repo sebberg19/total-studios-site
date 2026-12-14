@@ -241,8 +241,8 @@ const fl=(g,fn)=>{const fs=[...g.querySelectorAll('figure')],ms=fs.map(f=>f.quer
 ms.forEach(m=>{m.style.transition='none';m.style.transform=''});fn();const sy2=scrollY;
 ms.forEach((m,i)=>{const r=m.getBoundingClientRect(),k=A[i].w/r.width,dx=A[i].x-r.left,dy=(A[i].y-sy)-r.top;m.style.transformOrigin='0 0';m.style.transform=`translate(${dx}px,${dy}px) scale(${k})`});
 g.offsetWidth;requestAnimationFrame(()=>{ms.forEach(m=>{m.style.transition='transform .6s cubic-bezier(.2,.7,.2,1)';m.style.transform=''});setTimeout(()=>ms.forEach(m=>{m.style.transition='';m.style.transformOrigin=''}),650)})};
-const size=f=>{const m=f.querySelector('.m'),a=(m.style.getPropertyValue('--a')||'4/5').split('/'),q=a[0]/a[1];m.style.width=Math.min(f.parentNode.clientWidth,(innerHeight-120)*q)+'px'};
-const unsize=f=>{f.querySelector('.m').style.width=''};
+const size=f=>{const m=f.querySelector('.m'),i=m.querySelector('img'),q=i.naturalWidth&&i.naturalHeight?i.naturalWidth/i.naturalHeight:.8;m.style.aspectRatio=q;m.style.width=Math.min(f.parentNode.clientWidth,(innerHeight-120)*q)+'px'};
+const unsize=f=>{const m=f.querySelector('.m');m.style.width='';m.style.aspectRatio=''};
 const reset=()=>{if(!S)return;const f=S,g=f.parentNode;S=null;fl(g,()=>{g.classList.remove('fo');f.classList.remove('sel');unsize(f);const m=f.querySelector('.m');scrollTo({top:Math.max(0,scrollY+m.getBoundingClientRect().top-P),behavior:'instant'})})};
 const pick=f=>{if(S===f){reset();return}const g=f.parentNode;if(!S)P=f.querySelector('.m').getBoundingClientRect().top;
 fl(g,()=>{if(S){S.classList.remove('sel');unsize(S)}S=f;g.classList.add('fo');f.classList.add('sel');size(f);
