@@ -19,7 +19,7 @@ s=re.sub(r'url\(data:font/woff2;base64,[^)]+\)',lambda m:'url(/fonts/%s.woff2)'%
 P={
 'accueil':('/','Total Studios Montréal | Photographie sportive','Équipe de photographie sportive et de contenu digital à Montréal pour les athlètes, les clubs et les ligues de football et de soccer.'),
 'galerie':('/galerie/','Total Studios Montréal | Galerie média','Photos et vidéos de football et de soccer réalisées par TOTAL STUDIOS à Montréal.'),
-'services':('/services/','Total Studios Montréal | Services','Photographie, vidéographie et contenu digital pour les athlètes, les clubs et les ligues. Livraison des photos traitées environ 48 heures après la session.'),
+'services':('/services/','Total Studios Montréal | Services','Photographie, vidéographie et contenu digital pour les athlètes, les clubs et les ligues. Photos livrées dans l’espace Archives.'),
 'a-propos':('/a-propos/','Total Studios Montréal | À propos','TOTAL STUDIOS est une équipe de photographie sportive et de contenu digital fondée à Montréal, par passion pour le sport et le travail bien fait.'),
 'contact':('/contact/','Total Studios Montréal | Contact','Écrivez à TOTAL STUDIOS à info@totalstudios.ca pour vos projets de photographie sportive, de vidéo et de contenu digital.'),
 'reserver':('/reserver/','Total Studios Montréal | Réserver une session','Réservez une session photo ou vidéo pour un match, un entraînement ou un événement de football ou de soccer, ou une saison complète.'),
@@ -111,7 +111,7 @@ open(OUT+'/llms.txt','w',encoding='utf8').write(f'''# TOTAL STUDIOS
 - Contenu digital : visuels et templates de publications, développement d’identité visuelle, affiches promotionnelles.
 
 ## Déroulement
-Nous nous déplaçons au match ou à la session, prenons les photos et les vidéos, puis faisons le tri, la retouche et l’étalonnage des couleurs. Les photos traitées sont livrées environ 48 heures après la session. Le délai peut varier pour le montage vidéo, le design graphique et le branding.
+Nous nous déplaçons au match ou à la session, prenons les photos et les vidéos, puis faisons le tri, la retouche et l’étalonnage des couleurs. Les photos traitées sont livrées dans l’espace Archives du site.
 
 ## Pages
 - [Accueil]({DOMAIN}/)
@@ -183,12 +183,12 @@ Visuels et templates de publications, développement d’identité visuelle (bra
 3. Nous vous répondons par courriel pour confirmer les détails et les tarifs.
 4. Nous nous déplaçons à votre match ou à votre session et nous nous occupons de tout : photos et vidéos sur place.
 5. Nous faisons le tri, la retouche et l’étalonnage des couleurs de chaque image.
-6. Vous recevez les photos traitées environ 48 heures après la session. Le délai peut varier selon la demande : un montage vidéo, du design graphique ou du branding demandent un peu plus de temps.
+6. Les photos traitées sont livrées dans l’espace Archives du site.
 
 ## Questions fréquentes
 - Où êtes-vous situés ? À Montréal, au Québec. Nous nous déplaçons aux matchs et aux sessions.
 - Quels sports couvrez-vous ? Le football et le soccer.
-- Combien de temps pour recevoir les photos ? Environ 48 heures après la session. Le montage vidéo, le design graphique et le branding prennent un peu plus de temps.
+- Où sont livrées les photos ? Dans l’espace Archives du site, accessible avec un code personnel.
 - Comment réserver ? Par le formulaire sur {DOMAIN}/reserver/ ou par courriel à info@totalstudios.ca. Nous répondons par courriel pour confirmer les détails et les tarifs.
 - Peut-on réserver toute une saison ? Oui, il est possible de choisir plusieurs dates, jusqu’à une saison complète.
 - Utilisez-vous l’intelligence artificielle ? Non, pas d’intelligence artificielle générative pour créer le contenu.
