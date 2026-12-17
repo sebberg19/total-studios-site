@@ -210,6 +210,12 @@ open(OUT+'/carte/index.html','w',encoding='utf8').write(track(_c.replace('{{DEFS
 for _src,_dst in (('archive.html','archive'),('admin-galerie.html','admin-galerie')):
     _p=open(ROOT+'/source/'+_src,encoding='utf8').read()
     os.makedirs(OUT+'/'+_dst,exist_ok=True)
+    _css=re.search(r'<style>(.*?)</style>',s,re.S).group(1)
+    _lk=lambda h:re.sub(r'href="#(accueil|reserver|galerie|services|a-propos|contact)"',lambda m:'href="/'+('' if m.group(1)=='accueil' else m.group(1)+'/')+'"',h)
+    _hd=_lk(re.search(r'<header>.*?</header>',s,re.S).group(0))
+    _ov=_lk(re.search(r'<div id="ov">.*?</div>',s,re.S).group(0))
+    _ft=re.search(r'<footer class="ft">.*?</footer>',s,re.S).group(0)
+    _p=_p.replace('{{SITECSS}}',_css).replace('{{HEADER}}',_hd).replace('{{OV}}',_ov).replace('{{FOOTER}}',_ft)
     open(OUT+'/'+_dst+'/index.html','w',encoding='utf8').write(_p.replace('{{DEFS}}',_d))
 open(OUT+'/total-studios.vcf','w',encoding='utf8',newline='').write('BEGIN:VCARD\r\nVERSION:3.0\r\nFN:TOTAL STUDIOS\r\nORG:TOTAL STUDIOS\r\nEMAIL;TYPE=WORK:info@totalstudios.ca\r\nURL:'+DOMAIN+'/\r\nADR;TYPE=WORK:;;;Montréal;QC;;Canada\r\nEND:VCARD\r\n')
 # favicon + og source: logo defs
