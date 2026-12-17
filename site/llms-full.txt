@@ -15,7 +15,7 @@
 
 ## Services
 ### Photographie et vidéographie
-Portraits d’athlètes, couverture de matchs, événements sportifs, banques d’images et de vidéos pour clubs, équipes et joueurs. Types de sessions : match, entraînement, événement ou autre. On peut réserver une seule session ou plusieurs, jusqu’à une saison complète.
+Photos d’action, couverture de matchs, événements sportifs, banques d’images et de vidéos pour clubs, équipes et joueurs. Types de sessions : match, entraînement, événement ou autre. On peut réserver une seule session ou plusieurs, jusqu’à une saison complète.
 
 ### Contenu digital
 Visuels et templates de publications, développement d’identité visuelle (branding) et affiches promotionnelles, pour les ligues, les clubs et les joueurs.

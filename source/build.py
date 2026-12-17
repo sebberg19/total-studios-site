@@ -30,7 +30,7 @@ ld={"@context":"https://schema.org","@graph":[
   "address":{"@type":"PostalAddress","addressLocality":"Montréal","addressRegion":"QC","addressCountry":"CA"},
   "areaServed":{"@type":"City","name":"Montréal","geo":{"@type":"GeoCoordinates","latitude":45.5019,"longitude":-73.5674}},"knowsLanguage":["fr-CA","en-CA"],"foundingLocation":{"@type":"Place","name":"Montréal, Québec, Canada"},"alternateName":["Total Studios","TOTAL STUDIOS Montréal"],"contactPoint":{"@type":"ContactPoint","contactType":"réservations et renseignements","email":"info@totalstudios.ca","availableLanguage":["fr","en"],"areaServed":"CA-QC"},
   "knowsAbout":["Photographie sportive","Vidéographie sportive","Football","Soccer","Contenu digital","Identité visuelle"],
-  "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Photographie et vidéographie sportive","description":"Portraits d’athlètes, couverture de matchs et d’événements, banques d’images et de vidéos pour clubs, équipes et joueurs."}},
+  "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Photographie et vidéographie sportive","description":"Photos d’action, couverture de matchs et d’événements, banques d’images et de vidéos pour clubs, équipes et joueurs."}},
                 {"@type":"Offer","itemOffered":{"@type":"Service","name":"Contenu digital","description":"Visuels et templates de publications, identité visuelle et affiches promotionnelles."}}]},
  {"@type":"WebSite","@id":DOMAIN+"/#site","url":DOMAIN+"/","name":"TOTAL STUDIOS","inLanguage":["fr-CA","en-CA"],"publisher":{"@id":DOMAIN+"/#org"}}]}
 for v,(path,title,desc) in P.items():
@@ -107,7 +107,7 @@ open(OUT+'/llms.txt','w',encoding='utf8').write(f'''# TOTAL STUDIOS
 > Équipe de photographie sportive et de contenu digital fondée à Montréal, pour les athlètes, les clubs et les ligues de football et de soccer. Contenu créé par des humains, sans intelligence artificielle générative.
 
 ## Services
-- Photographie et vidéographie sportive : portraits d’athlètes, couverture de matchs et d’événements sportifs, banques d’images et de vidéos pour clubs, équipes et joueurs.
+- Photographie et vidéographie sportive : photos d’action, couverture de matchs et d’événements sportifs, banques d’images et de vidéos pour clubs, équipes et joueurs.
 - Contenu digital : visuels et templates de publications, développement d’identité visuelle, affiches promotionnelles.
 
 ## Déroulement
@@ -172,7 +172,7 @@ open(OUT+'/llms-full.txt','w',encoding='utf8').write(f'''# TOTAL STUDIOS (versio
 
 ## Services
 ### Photographie et vidéographie
-Portraits d’athlètes, couverture de matchs, événements sportifs, banques d’images et de vidéos pour clubs, équipes et joueurs. Types de sessions : match, entraînement, événement ou autre. On peut réserver une seule session ou plusieurs, jusqu’à une saison complète.
+Photos d’action, couverture de matchs, événements sportifs, banques d’images et de vidéos pour clubs, équipes et joueurs. Types de sessions : match, entraînement, événement ou autre. On peut réserver une seule session ou plusieurs, jusqu’à une saison complète.
 
 ### Contenu digital
 Visuels et templates de publications, développement d’identité visuelle (branding) et affiches promotionnelles, pour les ligues, les clubs et les joueurs.
